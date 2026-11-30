@@ -5,7 +5,11 @@ Small browser projects, published at https://reinder83.github.io/.
 - [Satisfactory Planner](https://reinder83.github.io/satisfactory-planner/): a production planner and progress notebook for Satisfactory.
 - [Ferrite Frontier](https://reinder83.github.io/ferrite-frontier/): a compact factory-automation puzzle game.
 
-This repository contains the generated public website and its GitHub Pages deployment workflow. Each project is built in its own repository and pushes its output into its own folder here; the root `index.html` is the landing page that links to them.
+This repository contains the generated public website and its GitHub Pages deployment workflow. Each project is built in its own repository and pushes its output into its own folder here; the root `index.html` is the landing page that links to them. Each project card on it is styled after its own app (colours, fonts, button style).
+
+### downloads/
+
+The `downloads/` folder holds files published by the apps' builds. The Ferrite Frontier Android build adds `downloads/ferrite-frontier.apk` and `downloads/ferrite-frontier.json` (for example `{"version":"1.0.18","versionCode":18,"built":"2026-12-01","bytes":4015370,"file":"ferrite-frontier.apk"}`). The landing page's "Download for Android" button links to the APK, and a small inline script reads the JSON to show the version and size (the line is hidden if the JSON is missing). Until the first build publishes the folder, the download link returns a 404.
 
 ---
 
