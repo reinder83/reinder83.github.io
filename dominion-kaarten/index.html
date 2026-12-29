@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8">
+<title>Dominion kaartkiezer</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1b3a8f">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css"></head><body>
+<nav id="nav"><div><a href="#kiezen">Kiezen</a><a href="#spel">Spel</a><a href="#kaarten">Kaarten</a></div></nav>
+
+<main id="kiezen">
+<h1>Wat spelen we?</h1>
+<div id="inst" hidden><button id="install" class="gold">Installeer als app</button><p id="how" role="status"></p></div>
+<div class="row" id="mode"></div>
+<label for="players" class="field">Aantal spelers <select id="players"><option>2<option>3<option>4<option>5<option>6</select></label>
+<section><h2 id="title"></h2><p id="why"></p><div class="row" id="exp"></div><ul id="cards"></ul>
+<p class="hint">Tik op een kaart om hem vast te houden bij een nieuw voorstel.</p></section>
+<details><summary>Mijn dozen en edities</summary><h3>Doen mee</h3><div class="row" id="sets"></div>
+<h3>Editie</h3><div id="eds"></div><h3>Aanvallen</h3><div class="row" id="att"></div></details>
+<details><summary>Bewaarde spellen</summary><div id="fav" class="row"></div></details>
+</main>
+
+<main id="spel" hidden>
+<h1 id="gTitle"></h1><p id="gWhy"></p>
+<div class="cols"><aside>
+<section class="panel"><h2>Klaarleggen</h2><label for="players2" class="field">Aantal spelers <select id="players2"><option>2<option>3<option>4<option>5<option>6</select></label>
+<ul class="plain" id="setup"></ul><div class="row" id="shelter"></div></section>
+<section class="panel"><h2>Snel naar</h2><div class="row small" id="jump"></div></section>
+</aside><div>
+<section><h2>De 10 kaarten</h2><div class="rules" id="gCards"></div></section>
+<section id="gExtraBox"><h2>Extra kaarten in dit spel</h2><div class="rules" id="gExtra"></div></section>
+<section id="gRules"><h2>Regels bij deze kaarten</h2><dl id="ruleList"></dl></section>
+<section id="gBasis"><h2>Basisregels</h2><dl id="basisList"></dl></section>
+</div></div>
+</main>
+
+<main id="kaarten" hidden>
+<h1>Alle kaarten</h1>
+<div class="filters"><label for="q">Zoek<input id="q" type="search" placeholder="Naam of tekst"></label>
+<label for="fSet">Doos<select id="fSet"></select></label><label for="fType">Soort<select id="fType"></select></label>
+<label for="fSort">Volgorde<select id="fSort"><option value="name">Naam<option value="cost">Prijs</select></label></div>
+<p id="count" role="status"></p><div id="grid"></div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dName"><div id="dBody"></div><div class="row" id="dBtns"></div></dialog>
+<div id="bar"><div><button id="go">Nieuw voorstel</button><button id="save">Bewaar</button><button id="play" class="gold">Spelen</button></div></div>
+<script src="cards.js"></script><script src="uitleg.js"></script><script src="regels.js"></script><script src="sets.js"></script><script src="links.js"></script>
+<script src="app.js"></script></body></html>

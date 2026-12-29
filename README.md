@@ -10,4 +10,6 @@ Both used to be published here (until December 2026). What is left of them:
 - `ferrite-frontier/` and `satisfactory-planner/` only hold a page that moves visitors to the new address. Browsers keep saves per address, so `handover.js` first takes this address's browser storage along (localStorage and the planner's IndexedDB workspace), packed into the address fragment, to `lostgearstudios.com/import.html`. That page adds only what the new address does not have yet. Nothing is deleted here.
 - `404.html` does the same for any deeper old link (`/ferrite-frontier/privacy.html`, `/downloads/ferrite-frontier.apk`, ...).
 
-The Pages workflow publishes `index.html`, `404.html`, `handover.js` and those two folders.
+`dominion-kaarten/` is a small Dutch card picker, copied here from a private repository.
+
+The Pages workflow publishes `index.html`, `404.html`, `handover.js` and those three folders.
