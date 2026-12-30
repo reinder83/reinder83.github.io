@@ -307,7 +307,7 @@ export default {
       types: ['Action'],
       roles: ['trash', 'buy'],
       gives: { now: { buys: 1, coins: 'varies' } },
-      text: 'Een extra koop en 7 geld, min 1 voor elke kaart in je hand. Pak je hem, dan mag je 2 handkaarten vernietigen.',
+      text: 'Een extra koop en 7 geld, min 1 voor elke kaart in je hand. Pak je hem, dan mag je tot 2 handkaarten vernietigen.',
     },
     {
       id: 'Wheelwright',

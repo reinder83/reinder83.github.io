@@ -378,7 +378,7 @@ export default {
       name: 'Mars',
       cost: 3,
       types: ['Event'],
-      text: 'Speel een actiekaart uit je aflegstapel.',
+      text: 'Je mag een actiekaart uit je aflegstapel spelen.',
     },
     {
       id: 'Populate',

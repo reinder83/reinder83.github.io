@@ -1,4 +1,5 @@
 // The page to browse and search all cards, and the window with one card.
+import { language, t } from '../language.js';
 import { ALL_CARDS, byCost, byName, englishName, findCard, hasType } from '../cards.js';
 import {
   badges,
@@ -11,6 +12,7 @@ import {
   priceIcons,
   priceText,
   setLabel,
+  setName,
   typeLabels,
   typeName,
   wikiLink,
@@ -30,7 +32,7 @@ const simplify = (text) =>
 const searchTexts = new Map(
   ALL_CARDS.map((card) => [
     card,
-    simplify([card.name, englishName(card), card.text, ...card.details].join(' ')),
+    simplify([card.name, card.dutchName, englishName(card), card.text, ...card.details].join(' ')),
   ]),
 );
 
@@ -56,12 +58,15 @@ const renderCard = (card) => `
 
 export function renderAllCards() {
   const matches = findMatches();
-  element('count').textContent = matches.length === 1 ? '1 kaart' : `${matches.length} kaarten`;
+  element('count').textContent =
+    matches.length === 1 ? t('1 card', '1 kaart') : t(`${matches.length} cards`, `${matches.length} kaarten`);
   element('card-grid').innerHTML = matches.map(renderCard).join('');
 }
 
 function showCard(card) {
-  const edition = card.edition ? `alleen ${card.edition}e editie` : '';
+  const edition = card.edition
+    ? t(card.edition === 1 ? 'only 1st edition' : 'only 2nd edition', `alleen ${card.edition}e editie`)
+    : '';
   const dialog = element('card-dialog');
   dialog.style.cssText = frameStyle(card);
   element('card-details').innerHTML = `
@@ -72,11 +77,15 @@ function showCard(card) {
       ${badges(card)}<p>${card.text}</p>${detailList(card)}${wikiLink(card)}
     </div>`;
 
-  const buttons = [createButton('Sluit', () => dialog.close())];
+  const buttons = [createButton(t('Close', 'Sluit'), () => dialog.close())];
   if (canAddToGame(card)) {
-    const add = createButton('Zet in mijn spel', () => {
+    const add = createButton(t('Put in my game', 'Zet in mijn spel'), () => {
       const removed = addToGame(card);
-      add.replaceWith(create('span', { textContent: `Toegevoegd in plaats van ${removed.name}.` }));
+      add.replaceWith(
+        create('span', {
+          textContent: t(`Added instead of ${removed.name}.`, `Toegevoegd in plaats van ${removed.name}.`),
+        }),
+      );
     });
     add.className = 'add';
     buttons.unshift(add);
@@ -87,16 +96,17 @@ function showCard(card) {
 }
 
 export function startAllCards() {
+  element('search').placeholder = t('Name or text', 'Naam of tekst');
   element('set-filter').replaceChildren(
-    new Option('Mijn dozen', MY_SETS),
-    new Option('Alle dozen', ''),
-    ...ALL_SETS.map(({ id, nl }) => new Option(nl, id)),
+    new Option(t('My sets', 'Mijn dozen'), MY_SETS),
+    new Option(t('All sets', 'Alle dozen'), ''),
+    ...ALL_SETS.map(({ id }) => new Option(setName(id), id)),
   );
   const types = [...new Set(ALL_CARDS.flatMap((card) => card.types))]
     .map((type) => [typeName(type), type])
-    .sort(([a], [b]) => a.localeCompare(b, 'nl'));
+    .sort(([a], [b]) => a.localeCompare(b, language));
   element('type-filter').replaceChildren(
-    new Option('Alle soorten', ''),
+    new Option(t('All types', 'Alle soorten'), ''),
     ...types.map(([name, type]) => new Option(name, type)),
   );
   for (const id of ['set-filter', 'type-filter', 'sort']) element(id).onchange = renderAllCards;

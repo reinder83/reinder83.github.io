@@ -1,4 +1,5 @@
 // Chooses the cards for a game.
+import { t } from './language.js';
 import { KINGDOM_CARDS, LANDSCAPES, findCard, findCards, hasRole, hasType, totalCost } from './cards.js';
 import { CHOICES } from './choices.js';
 import { COMBOS } from './data/combos.js';
@@ -11,34 +12,53 @@ const SWAP_TRIES = 6;
 
 // Kinds of games. needs: how many cards with a role there are at least.
 export const STYLES = {
-  combo: { name: 'Combinatie' },
-  official: { name: 'Uit de spelregels' },
+  combo: { name: t('Combo', 'Combinatie') },
+  official: { name: t('From the rulebook', 'Uit de spelregels') },
   money: {
-    name: 'Veel geld',
-    why: 'Veel kaarten die geld opleveren. Je koopt snel Goud en Provincies.',
+    name: t('Lots of money', 'Veel geld'),
+    why: t(
+      'Many cards that give money. You can quickly buy Gold and Provinces.',
+      'Veel kaarten die geld opleveren. Je koopt snel Goud en Provincies.',
+    ),
     needs: { money: 6 },
   },
   action: {
-    name: 'Veel acties',
-    why: 'Dorpen geven extra acties, andere kaarten vullen je hand. Goed voor lange beurten met veel kaarten achter elkaar.',
+    name: t('Lots of Actions', 'Veel acties'),
+    why: t(
+      'Villages give extra Actions, other cards fill your hand. Good for long turns with many cards in a row.',
+      'Dorpen geven extra acties, andere kaarten vullen je hand. Goed voor lange beurten met veel kaarten achter elkaar.',
+    ),
     needs: { village: 3, draw: 4 },
   },
   attack: {
-    name: 'Veel aanvallen',
-    why: 'Je zit elkaar flink dwars. Er zit ook een kaart bij waarmee je je kunt verdedigen.',
+    name: t('Lots of Attacks', 'Veel aanvallen'),
+    why: t(
+      "You really get in each other's way. There is also a card to defend yourself.",
+      'Je zit elkaar flink dwars. Er zit ook een kaart bij waarmee je je kunt verdedigen.',
+    ),
     needs: { attack: 4, defence: 1 },
   },
   small: {
-    name: 'Klein deck',
-    why: 'Gooi je zwakke kaarten weg, zodat je steeds je beste kaarten trekt.',
+    name: t('Small deck', 'Klein deck'),
+    why: t(
+      'Trash your weak cards, so that you keep drawing your best ones.',
+      'Gooi je zwakke kaarten weg, zodat je steeds je beste kaarten trekt.',
+    ),
     needs: { trash: 4 },
   },
   balance: {
-    name: 'Gebalanceerd',
-    title: 'Gebalanceerd spel',
-    why: 'Een mix van goedkoop en duur, met zo veel mogelijk extra acties, trekken, opruimen en een extra koop.',
+    name: t('Balanced', 'Gebalanceerd'),
+    title: t('Balanced game', 'Gebalanceerd spel'),
+    why: t(
+      'A mix of cheap and expensive, with extra Actions, card drawing, trashing and an extra Buy wherever possible.',
+      'Een mix van goedkoop en duur, met zo veel mogelijk extra acties, trekken, opruimen en een extra koop.',
+    ),
   },
-  random: { name: 'Willekeurig', title: 'Willekeurig spel', why: 'Tien kaarten, puur op geluk.' },
+  random: {
+    name: t('Random', 'Willekeurig'),
+    title: t('Random game', 'Willekeurig spel'),
+    why: t('Ten cards, purely by luck.', 'Tien kaarten, puur op geluk.'),
+  },
 };
 
 export function shuffle(items) {
@@ -265,6 +285,9 @@ export function completeGame() {
 
 // ---------- Title and explanation ----------
 
+// Translated recommended sets have the English name behind the Dutch one: "Eerste spel (First Game)".
+const suggestionName = ({ name }) => t(name.match(/\(([^()]+)\)$/)?.[1] || name, name);
+
 export function describeGame() {
   const { cards, suggestion } = state.game;
   const saved = state.savedGames.find((game) => game.cards.join() === cards.join());
@@ -272,8 +295,14 @@ export function describeGame() {
   const source = found?.cards.every((id) => cards.includes(id)) ? found : null;
   const style = STYLES[state.style].why ? STYLES[state.style] : STYLES.balance;
   return {
-    title: saved?.title || source?.name || style.title || style.name,
-    why: source ? source.why || 'Een aanbevolen set van 10 kaarten uit de spelregels.' : style.why,
+    title: saved?.title || (source && suggestionName(source)) || style.title || style.name,
+    why: source
+      ? source.why ||
+        t(
+          'A recommended set of 10 cards from the rulebook.',
+          'Een aanbevolen set van 10 kaarten uit de spelregels.',
+        )
+      : style.why,
     saved,
   };
 }

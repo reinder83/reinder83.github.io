@@ -1,6 +1,7 @@
 // What the app remembers on this device, except for the sets someone owns (see my-sets.js).
 import { ALL_CARDS, findCard } from './cards.js';
 import { COMBOS } from './data/combos.js';
+import { readStorage, writeStorage } from './language.js';
 import { ALL_SETS, onMySetsChange, readMySets, writeMySets } from './my-sets.js';
 
 const STORAGE_KEY = 'dominion-card-chooser';
@@ -40,17 +41,11 @@ export function changeState(changes = {}) {
 export const startGame = (game) => changeState({ game: { ...EMPTY_GAME, ...game } });
 export const changeGame = (changes) => startGame({ ...state.game, ...changes });
 
-export function saveState() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  } catch {
-    // Storage can be blocked, for example in a private window. Then nothing is remembered.
-  }
-}
+export const saveState = () => writeStorage(STORAGE_KEY, JSON.stringify(state));
 
-function readStorage(key) {
+function readObject(key) {
   try {
-    return JSON.parse(localStorage.getItem(key));
+    return JSON.parse(readStorage(key));
   } catch {
     return null;
   }
@@ -58,7 +53,7 @@ function readStorage(key) {
 
 export function loadState() {
   mySets = readMySets();
-  const saved = readStorage(STORAGE_KEY) || readOldState();
+  const saved = readObject(STORAGE_KEY) || readOldState();
   if (saved) Object.assign(state, saved);
   // A card can disappear in a later version; a game with such a card is no longer complete.
   if (![...state.game.cards, ...state.game.landscapes].every(findCard)) state.game = { ...EMPTY_GAME };
@@ -105,12 +100,12 @@ const OLD_SETS = {
 };
 
 function readOldState() {
-  const old = readStorage(OLD_STORAGE_KEY);
+  const old = readObject(OLD_STORAGE_KEY);
   if (!old) return null;
-  const idByName = new Map(ALL_CARDS.map((card) => [card.name, card.id]));
+  const idByName = new Map(ALL_CARDS.map((card) => [card.dutchName, card.id]));
   const toIds = (names = []) => names.map((name) => idByName.get(name)).filter(Boolean);
   const toSuggestion = (combo) =>
-    COMBOS.find(({ name }) => name === combo)?.id ||
+    COMBOS.find(({ name }) => name === combo)?.id || // the first version was only in Dutch
     (/^o\d+$/.test(combo) ? `recommended-${Number(combo.slice(1)) + 1}` : null);
   const toGame = (game) => ({
     ...EMPTY_GAME,

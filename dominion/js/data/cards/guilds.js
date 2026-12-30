@@ -45,6 +45,7 @@ export default {
       cost: 4,
       types: ['Action'],
       gives: { now: { cards: 1, actions: 1 } },
+      overpay: true,
       text: '+1 kaart en +1 actie. Draai je bovenste kaart om. Is het een actie, speel hem dan. Betaal je bij het kopen meer, dan mag er per geld een kaart uit je aflegstapel op je trekstapel.',
     },
     {
@@ -91,6 +92,7 @@ export default {
       cost: 2,
       types: ['Action'],
       roles: ['trash'],
+      overpay: true,
       text: 'Vernietig een handkaart en pak 2 kaarten die allebei minder kosten. Betaal je bij het kopen meer, dan pak je ook 2 actiekaarten die precies dat extra bedrag kosten.',
     },
     {
@@ -100,6 +102,7 @@ export default {
       edition: 1,
       types: ['Action'],
       roles: ['trash'],
+      overpay: true,
       text: 'Noem een kaart. Draai je bovenste 3 kaarten om en vernietig wat klopt. De rest leg je terug. Betaal je bij het kopen meer, dan mag je per geld je bovenste kaart vernietigen, afleggen of laten liggen.',
     },
     {
@@ -110,6 +113,7 @@ export default {
       types: ['Treasure'],
       roles: ['money'],
       gives: { now: { worth: 1 } },
+      overpay: true,
       text: 'Geldkaart: 1 geld. Betaal je bij het kopen meer, dan pak je 1 Zilver per geld dat je te veel betaalde.',
     },
     {

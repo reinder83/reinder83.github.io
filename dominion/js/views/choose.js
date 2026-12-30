@@ -1,4 +1,5 @@
 // The first page: choose sets, a kind of game and the number of players, and get 10 cards.
+import { t } from '../language.js';
 import { byCost, findCard, findCards } from '../cards.js';
 import {
   badges,
@@ -60,9 +61,11 @@ function renderStyles() {
   );
   element('styles').replaceChildren(...styles);
 
-  const options = [createButton('Met aanvallen', toggleAttacks, state.withAttacks)];
+  const options = [createButton(t('With Attacks', 'Met aanvallen'), toggleAttacks, state.withAttacks)];
   if (hasLandscapes()) {
-    options.push(createButton('Met liggende kaarten', toggleLandscapes, state.withLandscapes));
+    options.push(
+      createButton(t('With landscape cards', 'Met liggende kaarten'), toggleLandscapes, state.withLandscapes),
+    );
   }
   element('style-options').replaceChildren(...options);
   element('landscape-hint').hidden = !hasLandscapes();
@@ -80,13 +83,15 @@ function renderCard(card, { isLocked = false, onLock, onSwap }) {
 
   const buttons = create('div', { className: 'card-buttons' });
   if (onLock) {
-    buttons.append(createButton(isLocked ? 'Vastgehouden' : 'Vasthouden', onLock, isLocked));
+    buttons.append(
+      createButton(isLocked ? t('Held', 'Vastgehouden') : t('Hold', 'Vasthouden'), onLock, isLocked),
+    );
     // Tapping the card itself does the same; the button is there for keyboards and screen readers.
     item.firstElementChild.onclick = onLock;
     item.classList.add('is-clickable');
   }
-  const swapButton = createButton('Wissel', onSwap);
-  swapButton.setAttribute('aria-label', `Wissel ${card.name}`);
+  const swapButton = createButton(t('Swap', 'Wissel'), onSwap);
+  swapButton.setAttribute('aria-label', `${t('Swap', 'Wissel')} ${card.name}`);
   buttons.append(swapButton);
   item.append(buttons);
   return item;
@@ -136,12 +141,15 @@ function renderSavedGames() {
       'li',
       {},
       open,
-      createButton('Naam wijzigen', () => askName(index)),
-      createButton('Verwijder', remove),
+      createButton(t('Rename', 'Naam wijzigen'), () => askName(index)),
+      createButton(t('Delete', 'Verwijder'), remove),
     );
   });
   const empty = create('li', {
-    textContent: 'Nog niets bewaard. Tik op Bewaar bij een spel dat je leuk vindt.',
+    textContent: t(
+      'Nothing saved yet. Tap Save at a game you like.',
+      'Nog niets bewaard. Tik op Bewaar bij een spel dat je leuk vindt.',
+    ),
   });
   element('saved-games').replaceChildren(...(items.length ? items : [empty]));
 }
@@ -152,7 +160,7 @@ let indexToName = NEW_GAME;
 function askName(index) {
   indexToName = index;
   const isNew = index === NEW_GAME;
-  element('name-title').textContent = isNew ? 'Spel bewaren' : 'Naam wijzigen';
+  element('name-title').textContent = isNew ? t('Save game', 'Spel bewaren') : t('Rename', 'Naam wijzigen');
   element('name').value = isNew ? describeGame().title : state.savedGames[index].title;
   element('name-dialog').showModal();
   element('name').select();
@@ -185,9 +193,13 @@ export function renderChoose() {
   const { title, why, saved } = describeGame();
   element('title').textContent = title;
   element('why').textContent = why;
-  element('save').textContent = saved ? 'Bewaard' : 'Bewaar';
+  element('save').textContent = saved ? t('Saved', 'Bewaard') : t('Save', 'Bewaar');
   element('text-option').replaceChildren(
-    createButton('Uitleg bij kaarten', () => changeState({ showTexts: !state.showTexts }), state.showTexts),
+    createButton(
+      t('Card explanations', 'Uitleg bij kaarten'),
+      () => changeState({ showTexts: !state.showTexts }),
+      state.showTexts,
+    ),
   );
   renderCards();
   renderSavedGames();

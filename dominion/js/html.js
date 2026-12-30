@@ -1,4 +1,5 @@
 // Small pieces of the page that several views use.
+import { t } from './language.js';
 import { cardWikiPage, englishName } from './cards.js';
 import { ICONS, SET_ICONS } from './data/icons.js';
 import { BADGES, TYPES } from './data/texts.js';
@@ -79,7 +80,7 @@ export function emblem({ types, roles }) {
 
 // ---------- Labels ----------
 
-const setNames = Object.fromEntries(ALL_SETS.map(({ id, nl }) => [id, nl]));
+const setNames = Object.fromEntries(ALL_SETS.map(({ id, en, nl }) => [id, t(en, nl)]));
 export const setName = (set) => setNames[set];
 export const setLabel = (set, extra = '') =>
   `<span class="set-label set-${set}">${svg(SET_ICONS[set])}${setName(set)}${extra}</span>`;
@@ -98,8 +99,9 @@ export function priceIcons(card) {
   if (!hasPrice(card)) return '';
   return [
     showsCoins(card) && `<span class="coin">${card.cost}</span>`,
-    card.debt && `<span class="coin debt" title="schuld">${card.debt}</span>`,
-    card.potion && `<span class="coin potion" title="toverdrank">${svg(SET_ICONS.alchemy)}</span>`,
+    card.debt && `<span class="coin debt" title="${t('Debt', 'schuld')}">${card.debt}</span>`,
+    card.potion &&
+      `<span class="coin potion" title="${t('Potion', 'toverdrank')}">${svg(SET_ICONS.alchemy)}</span>`,
   ]
     .filter(Boolean)
     .join('');
@@ -108,11 +110,11 @@ export function priceIcons(card) {
 export function priceText(card) {
   if (!hasPrice(card)) return '';
   const parts = [
-    showsCoins(card) && String(card.cost),
-    card.debt && `${card.debt} schuld`,
-    card.potion && '1 toverdrank',
+    showsCoins(card) && t(`$${card.cost}`, String(card.cost)),
+    card.debt && `${card.debt} ${t('Debt', 'schuld')}`,
+    card.potion && t('1 Potion', '1 toverdrank'),
   ];
-  return `Kost ${parts.filter(Boolean).join(' en ')}`;
+  return `${t('Costs', 'Kost')} ${parts.filter(Boolean).join(t(' and ', ' en '))}`;
 }
 
 const WITHOUT_PLUS = ['worth', 'points', 'debt'];
@@ -139,8 +141,8 @@ function badgeRow(gives, label = '', extraClass = '') {
 
 export const badges = ({ gives = {} }) =>
   badgeRow(gives.now) +
-  badgeRow(gives.maybe, 'mogelijk', ' is-possible') +
-  badgeRow(gives.later, 'volgende beurt');
+  badgeRow(gives.maybe, t('possibly', 'mogelijk'), ' is-possible') +
+  badgeRow(gives.later, t('next turn', 'volgende beurt'));
 
 // ---------- Text ----------
 
@@ -150,7 +152,7 @@ export const detailList = ({ details }) =>
 export const externalLink = (url, text) =>
   `<a class="wiki" href="${url}" target="_blank" rel="noopener">${text}</a>`;
 export const wikiLink = (card) =>
-  externalLink(cardWikiPage(card), `Bekijk de echte kaart (${englishName(card)})`);
+  externalLink(cardWikiPage(card), t('See the real card', `Bekijk de echte kaart (${englishName(card)})`));
 
 export const definitions = (rules) =>
   rules.map(([title, text]) => `<dt>${title}</dt><dd>${text}</dd>`).join('');

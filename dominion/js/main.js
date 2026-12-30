@@ -2,6 +2,7 @@
 import { findCards } from './cards.js';
 import { element } from './html.js';
 import { startInstall } from './install.js';
+import { language, rememberLanguage, showLanguage, startLanguageButtons, t } from './language.js';
 import { GAME_SIZE, completeGame, suggestGame } from './picker.js';
 import {
   changeState,
@@ -59,8 +60,28 @@ function handleSetsChange() {
   renderPage(currentPage());
 }
 
+// Most texts are chosen while the scripts load, so the page starts again in the new language.
+function restartInNewLanguage() {
+  const url = new URL(location);
+  url.searchParams.set('lang', language);
+  history.replaceState(null, '', url);
+  location.reload();
+}
+
+function startLanguage() {
+  rememberLanguage();
+  showLanguage(language);
+  startLanguageButtons(restartInNewLanguage);
+  document.title = t('Dominion card chooser', 'Dominion kaartkiezer');
+  // The language is remembered now, so it can leave the address.
+  const url = new URL(location);
+  url.searchParams.delete('lang');
+  history.replaceState(null, '', url);
+}
+
 function start() {
   loadState();
+  startLanguage();
   onStateChange(() => {
     completeGame();
     renderChoose();

@@ -1,4 +1,5 @@
 // The page with everything for the chosen game: what to put ready, the cards and the rules.
+import { t } from '../language.js';
 import { byCost, findCards, hasType, isKingdomCard } from '../cards.js';
 import { BASIC_RULES, GROUP_RULES, OVERPAY_RULE, SPLIT_PILE_RULE, TOKENS, TYPES } from '../data/texts.js';
 import {
@@ -59,15 +60,26 @@ function renderSetup(cards) {
     );
   if (canUseShelters()) {
     const isOn = usesShelters();
-    addOption('Onderdak mag bij Donkere Middeleeuwen, maar is nooit nodig.', 'Met Onderdak spelen', isOn, {
-      shelters: !isOn,
-    });
+    addOption(
+      t(
+        'You may use Shelters with Dark Ages, but you never have to.',
+        'Onderdak mag bij Donkere Middeleeuwen, maar is nooit nodig.',
+      ),
+      t('Play with Shelters', 'Met Onderdak spelen'),
+      isOn,
+      {
+        shelters: !isOn,
+      },
+    );
   }
   if (canUseColonies()) {
     const isOn = usesColonies();
     addOption(
-      'Kolonies en Platina mogen bij Welvaart, maar zijn nooit nodig. Het spel duurt er langer door.',
-      'Met Kolonies spelen',
+      t(
+        'You may use Colonies and Platinum with Prosperity, but you never have to. They make the game longer.',
+        'Kolonies en Platina mogen bij Welvaart, maar zijn nooit nodig. Het spel duurt er langer door.',
+      ),
+      t('Play with Colonies', 'Met Kolonies spelen'),
       isOn,
       { colonies: !isOn },
     );
@@ -80,9 +92,9 @@ function renderJumpButtons(cards, hasExtra) {
   const jumpTo = (text, id) => createButton(text, () => element(id).scrollIntoView());
   element('jump').replaceChildren(
     ...cards.map((card) => jumpTo(card.name, cardAnchor(card))),
-    ...(hasExtra ? [jumpTo('Extra kaarten', 'extra-section')] : []),
-    jumpTo('Regels', 'rules'),
-    jumpTo('Basisregels', 'basic-rules'),
+    ...(hasExtra ? [jumpTo(t('Extra cards', 'Extra kaarten'), 'extra-section')] : []),
+    jumpTo(t('Rules', 'Regels'), 'rules'),
+    jumpTo(t('Basic rules', 'Basisregels'), 'basic-rules'),
   );
 }
 
@@ -104,12 +116,12 @@ function rulesFor(cards, shown) {
     .map(({ part }) => TOKENS[part].rule);
   const typeRules = Object.entries(TYPES)
     .filter(([type, [, text]]) => text && shown.some((card) => hasType(card, type)))
-    .map(([, [name, text]]) => [`Soort: ${name}`, text]);
+    .map(([, [name, text]]) => [`${t('Type', 'Soort')}: ${name}`, text]);
   return [
     ...groupRules,
     ...tokenRules,
     ...(cardsInGame().some((card) => card.splitPile) ? [SPLIT_PILE_RULE] : []),
-    ...(cards.some((card) => card.text.includes('Betaal je bij het kopen meer')) ? [OVERPAY_RULE] : []),
+    ...(cards.some((card) => card.overpay) ? [OVERPAY_RULE] : []),
     ...typeRules,
   ];
 }

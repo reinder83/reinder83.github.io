@@ -405,7 +405,7 @@ export default {
       cost: 7,
       types: ['Event'],
       needs: ['adventure-tokens'],
-      text: 'Hooguit 1 keer per spel. Leg een actiekaart van hoogstens 4 opzij. In jouw beurten mag je je Landgoederen spelen alsof ze die kaart zijn.',
+      text: 'Hooguit 1 keer per spel. Leg een actiekaart van hoogstens 4 opzij die geen punten waard is. In jouw beurten mag je je Landgoederen spelen alsof ze die kaart zijn.',
     },
     {
       id: 'Lost Arts',

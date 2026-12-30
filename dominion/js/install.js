@@ -1,4 +1,5 @@
 // The button to install the app. Android asks the real question; an iPhone only has the share menu.
+import { t } from './language.js';
 import { element } from './html.js';
 
 const isInstalled = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone;
@@ -25,7 +26,13 @@ export function startInstall() {
       return;
     }
     element('install-help').textContent = isApple()
-      ? 'Open deze pagina in Safari, tik op de deelknop en kies "Zet op beginscherm".'
-      : 'Open deze pagina in Chrome, tik rechtsboven op het menu met de drie puntjes en kies "App installeren" of "Toevoegen aan startscherm".';
+      ? t(
+          'Open this page in Safari, tap the share button and choose "Add to Home Screen".',
+          'Open deze pagina in Safari, tik op de deelknop en kies "Zet op beginscherm".',
+        )
+      : t(
+          'Open this page in Chrome, tap the menu with the three dots at the top right and choose "Install app" or "Add to Home screen".',
+          'Open deze pagina in Chrome, tik rechtsboven op het menu met de drie puntjes en kies "App installeren" of "Toevoegen aan startscherm".',
+        );
   };
 }

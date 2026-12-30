@@ -455,7 +455,7 @@ export default {
       id: "The Moon's Gift",
       name: 'Gift van de Maan',
       types: ['Boon'],
-      text: 'Gunst. Leg een kaart uit je aflegstapel op je trekstapel.',
+      text: 'Gunst. Je mag een kaart uit je aflegstapel op je trekstapel leggen.',
     },
     {
       id: "The Mountain's Gift",

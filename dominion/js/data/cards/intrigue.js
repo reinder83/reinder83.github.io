@@ -76,7 +76,7 @@ export default {
       gives: { maybe: { cards: 1, actions: 1, coins: 1 } },
       text: 'Pak een kaart van hoogstens 4. Actie: +1 actie. Geldkaart: +1 geld. Punten: +1 kaart.',
       details: [
-        "Een kaart met twee soorten geeft beide extra's. Pak je bijvoorbeeld Adel, dan krijg je +1 actie en +1 kaart.",
+        "Een kaart met twee soorten geeft beide extra's. Pak je bijvoorbeeld Molen, dan krijg je +1 actie en +1 kaart.",
       ],
     },
     {

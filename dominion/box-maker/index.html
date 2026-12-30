@@ -62,6 +62,11 @@ main > .castle {
     0 2px 3px #000,
     0 0 14px #000;
 }
+@media (max-width: 480px) {
+  .castle h1 {
+    font-size: 27px;
+  }
+}
 @media (max-width: 374px) {
   .site-nav a {
     font-size: 15px;
@@ -77,6 +82,37 @@ main > .castle {
   .castle h1 {
     font-size: 44px;
   }
+}
+
+/* The language buttons, at the top right of the castle. */
+body {
+  position: relative;
+}
+.languages {
+  position: absolute;
+  top: 62px;
+  right: max(12px, calc(50% - 564px));
+  z-index: 2;
+  display: flex;
+}
+.languages button {
+  min-width: 44px;
+  min-height: 40px;
+  padding: 0 8px;
+  border: 2px solid #b08a3a;
+  border-radius: 6px 0 0 6px;
+  background: #14234dd9;
+  color: var(--cream);
+  font: 700 15px/1 var(--serif);
+  cursor: pointer;
+}
+.languages button + button {
+  border-left: 0;
+  border-radius: 0 6px 6px 0;
+}
+.languages button[aria-pressed='true'] {
+  background: #f4e8cb;
+  color: #2b1a10;
 }
 :root {
   color-scheme: light;
@@ -144,28 +180,6 @@ button {
 :focus-visible {
   outline: 3px solid #fff;
   outline-offset: 2px;
-}
-.tools {
-  display: flex;
-  justify-content: flex-end;
-}
-.languages {
-  display: flex;
-}
-.languages button {
-  background: transparent;
-  color: var(--cream);
-}
-.languages button:first-child {
-  border-radius: 6px 0 0 6px;
-  border-right: 0;
-}
-.languages button:last-child {
-  border-radius: 0 6px 6px 0;
-}
-.languages button[aria-pressed='true'] {
-  background: #f4e8cb;
-  color: var(--ink);
 }
 .hero {
   display: grid;
@@ -294,6 +308,7 @@ footer {
 </style>
   </head>
   <body>
+    
     <nav id="nav" class="site-nav">
       <div>
         <a href="../#choose" data-nl="Kiezen">Choose</a><a href="../#game" data-nl="Spel">Game</a
@@ -301,13 +316,12 @@ footer {
         ><a href="index.html" aria-current="page" data-nl="3D-print">3D print</a>
       </div>
     </nav>
-    <header class="castle"><h1 data-nl="Opbergdozen printen">Print your own boxes</h1></header>
-    <div class="page-width tools">
-      <span class="languages" role="group" aria-label="Language / Taal"
-        ><button type="button" data-language="nl" lang="nl">Nederlands</button
-        ><button type="button" data-language="en" lang="en">English</button></span
-      >
+    <div class="languages" role="group" aria-label="Taal / Language">
+      <button type="button" data-language="nl" lang="nl" aria-label="Nederlands">NL</button>
+      <button type="button" data-language="en" lang="en" aria-label="English">EN</button>
     </div>
+    
+    <header class="castle"><h1 data-nl="Opbergdozen printen">Print your own boxes</h1></header>
     <main>
       <div class="page-width hero">
         <div>
@@ -513,18 +527,21 @@ footer {
       </div>
     </footer>
     <script>
-// Language choice, shared by both pages. English is in the page itself, Dutch in the data-nl attributes.
+// The language choice, shared by the card chooser and the box maker (3d-print/tools/build-web.js copies this file).
+// A page is written in one language, with the other one in data-nl or data-en attributes.
 const LANGUAGE_KEY = 'language';
 let language = findLanguage();
-let onLanguageChange = () => {};
 
 function findLanguage() {
-  const fromAddress = new URLSearchParams(location.search).get('lang');
+  const fromAddress = new URLSearchParams(globalThis.location?.search).get('lang');
   const fromBrowser = (navigator.language || '').slice(0, 2);
-  return (fromAddress || readStorage(LANGUAGE_KEY) || fromBrowser) === 'nl' ? 'nl' : 'en';
+  // The card chooser was only in Dutch at first: for someone who already used it, nothing changes.
+  const usedDutchApp = readStorage('dominion-card-chooser') || readStorage('dominion1');
+  const found = fromAddress || readStorage(LANGUAGE_KEY) || (usedDutchApp ? 'nl' : fromBrowser);
+  return found === 'nl' ? 'nl' : 'en';
 }
 
-// Storage can be blocked, for example in a private window. The page also works without it.
+// Storage can be blocked, for example in a private window. The pages also work without it.
 function readStorage(key) {
   try {
     return localStorage.getItem(key);
@@ -537,18 +554,22 @@ function writeStorage(key, value) {
   try {
     localStorage.setItem(key, value);
   } catch {
-    // Nothing to do: the choice is only not remembered.
+    // Nothing to do: it is only not remembered.
   }
 }
+
+const rememberLanguage = () => writeStorage(LANGUAGE_KEY, language);
 
 function t(english, dutch) {
   return language === 'nl' ? dutch : english;
 }
 
+// Shows the page in this language, except for the parts that a script makes.
 function showLanguage(newLanguage) {
   language = newLanguage;
   document.documentElement.lang = language;
-  for (const element of document.querySelectorAll('[data-nl]')) {
+  for (const element of document.querySelectorAll('[data-nl], [data-en]')) {
+    element.dataset.nl ??= element.innerHTML;
     element.dataset.en ??= element.innerHTML;
     element.innerHTML = element.dataset[language];
   }
@@ -561,20 +582,26 @@ function showLanguage(newLanguage) {
   for (const button of document.querySelectorAll('[data-language]')) {
     button.setAttribute('aria-pressed', button.dataset.language === language);
   }
-  onLanguageChange();
 }
 
-for (const button of document.querySelectorAll('[data-language]')) {
-  button.onclick = () => {
-    writeStorage(LANGUAGE_KEY, button.dataset.language);
-    showLanguage(button.dataset.language);
-  };
+// The buttons in the header. onChoice: what else has to change on this page.
+function startLanguageButtons(onChoice = () => {}) {
+  for (const button of document.querySelectorAll('[data-language]')) {
+    button.onclick = () => {
+      if (button.dataset.language === language) return;
+      showLanguage(button.dataset.language);
+      rememberLanguage();
+      onChoice();
+    };
+  }
 }
 
-onLanguageChange = () => {
+function updateTitle() {
   document.title = t('Dominion box maker: how it works', 'Dominion doosmaker: zo werkt het');
-};
+}
 showLanguage(language);
+updateTitle();
+startLanguageButtons(updateTitle);
 </script>
   </body>
 </html>

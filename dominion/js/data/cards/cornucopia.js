@@ -188,6 +188,7 @@ export default {
       types: ['Action'],
       roles: ['buy'],
       gives: { now: { cards: 1, actions: 1, buys: 1 } },
+      overpay: true,
       text: '+1 kaart, +1 actie en een extra koop. Betaal je bij het kopen meer, dan trek je aan het eind van je beurt 1 extra kaart per geld dat je te veel betaalde.',
     },
     {
@@ -207,6 +208,7 @@ export default {
       types: ['Action'],
       roles: ['trash'],
       gives: { now: { cards: 1 } },
+      overpay: true,
       text: '+1 kaart. Je mag een handkaart vernietigen. Betaal je bij het kopen meer, dan speel je hem meteen 1 keer per geld dat je te veel betaalde.',
     },
   ],

@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
-    <!-- The box maker has the same tabs, with the English text from data-en (3d-print/tools/build-web.js). -->
+    <!-- header: the box maker gets the same one (3d-print/tools/build-web.js) -->
     <nav id="nav" class="site-nav">
       <div>
         <a href="#choose" data-en="Choose">Kiezen</a><a href="#game" data-en="Game">Spel</a
@@ -20,31 +20,41 @@
         ><a href="box-maker/" data-en="3D print">3D-print</a>
       </div>
     </nav>
+    <div class="languages" role="group" aria-label="Taal / Language">
+      <button type="button" data-language="nl" lang="nl" aria-label="Nederlands">NL</button>
+      <button type="button" data-language="en" lang="en" aria-label="English">EN</button>
+    </div>
+    <!-- /header -->
 
     <main id="page-choose">
-      <header class="castle"><h1>Wat spelen we?</h1></header>
+      <header class="castle"><h1 data-en="What shall we play?">Wat spelen we?</h1></header>
       <div id="install-section" hidden>
-        <button id="install" class="gold">Installeer als app</button>
+        <button id="install" class="gold" data-en="Install as app">Installeer als app</button>
         <p id="install-help" role="status"></p>
       </div>
       <section class="step">
-        <h2>1. Welke dozen doen mee?</h2>
+        <h2 data-en="1. Which boxes take part?">1. Welke dozen doen mee?</h2>
         <div class="row" id="sets"></div>
-        <p class="hint"><a href="#my-sets">Mijn dozen wijzigen</a></p>
+        <p class="hint"><a href="#my-sets" data-en="Change my sets">Mijn dozen wijzigen</a></p>
       </section>
       <section class="step">
-        <h2>2. Wat voor spel?</h2>
+        <h2 data-en="2. What kind of game?">2. Wat voor spel?</h2>
         <div class="row" id="styles"></div>
         <div class="row" id="style-options"></div>
-        <p class="hint" id="landscape-hint" hidden>
+        <p
+          class="hint"
+          id="landscape-hint"
+          hidden
+          data-en="Landscape cards are, for example, Events and Projects. They lie next to the Supply and give a game something extra."
+        >
           Liggende kaarten zijn bijvoorbeeld Gebeurtenissen en Projecten. Ze liggen naast de voorraad en geven
           een spel iets extra.
         </p>
       </section>
       <section class="step">
-        <h2>3. Met hoeveel spelers?</h2>
+        <h2 data-en="3. How many players?">3. Met hoeveel spelers?</h2>
         <label for="players" class="field"
-          >Aantal spelers
+          ><span data-en="Number of players">Aantal spelers</span>
           <select id="players">
             <option>2</option>
             <option>3</option>
@@ -54,7 +64,12 @@
           </select></label
         >
       </section>
-      <p id="too-few" class="panel" hidden>
+      <p
+        id="too-few"
+        class="panel"
+        hidden
+        data-en='There are too few cards to choose from. Let more boxes take part in step 1, or add one under <a href="#my-sets">My sets</a>.'
+      >
         Er zijn te weinig kaarten om uit te kiezen. Laat bij stap 1 meer dozen meedoen, of voeg er een toe bij
         <a href="#my-sets">Mijn dozen</a>.
       </p>
@@ -63,17 +78,20 @@
         <p id="why"></p>
         <div class="row" id="text-option"></div>
         <ul id="kingdom" class="list"></ul>
-        <p class="hint">
+        <p
+          class="hint"
+          data-en="A card you hold stays when you ask for a new suggestion. Swap gives you a different card instead."
+        >
           Een vastgehouden kaart blijft staan bij een nieuw voorstel. Met Wissel krijg je er een andere kaart
           voor.
         </p>
         <div id="landscape-section">
-          <h2>Naast de voorraad</h2>
+          <h2 data-en="Next to the Supply">Naast de voorraad</h2>
           <ul id="landscapes" class="list"></ul>
         </div>
       </section>
       <details>
-        <summary>Bewaarde spellen</summary>
+        <summary data-en="Saved games">Bewaarde spellen</summary>
         <ul id="saved-games"></ul>
       </details>
     </main>
@@ -84,9 +102,9 @@
       <div class="columns">
         <aside>
           <section class="panel">
-            <h2>Klaarleggen</h2>
+            <h2 data-en="Setup">Klaarleggen</h2>
             <label for="game-players" class="field"
-              >Aantal spelers
+              ><span data-en="Number of players">Aantal spelers</span>
               <select id="game-players">
                 <option>2</option>
                 <option>3</option>
@@ -95,35 +113,35 @@
                 <option>6</option>
               </select></label
             >
-            <h3>Uit deze dozen</h3>
+            <h3 data-en="From these boxes">Uit deze dozen</h3>
             <div class="row" id="used-sets"></div>
             <ul class="plain" id="setup"></ul>
             <div class="row" id="setup-options"></div>
           </section>
           <section class="panel">
-            <h2>Snel naar</h2>
+            <h2 data-en="Jump to">Snel naar</h2>
             <div class="row small" id="jump"></div>
           </section>
         </aside>
         <div>
           <section>
-            <h2>De 10 kaarten</h2>
+            <h2 data-en="The 10 cards">De 10 kaarten</h2>
             <div class="rules" id="game-kingdom"></div>
           </section>
           <section>
-            <h2>Naast de voorraad</h2>
+            <h2 data-en="Next to the Supply">Naast de voorraad</h2>
             <div class="rules" id="game-landscapes"></div>
           </section>
           <section id="extra-section">
-            <h2>Extra kaarten in dit spel</h2>
+            <h2 data-en="Extra cards in this game">Extra kaarten in dit spel</h2>
             <div class="rules" id="game-extra"></div>
           </section>
           <section id="rules">
-            <h2>Regels bij deze kaarten</h2>
+            <h2 data-en="Rules for these cards">Regels bij deze kaarten</h2>
             <dl id="rule-list"></dl>
           </section>
           <section id="basic-rules">
-            <h2>Basisregels</h2>
+            <h2 data-en="Basic rules">Basisregels</h2>
             <dl id="basic-rule-list"></dl>
           </section>
         </div>
@@ -131,15 +149,21 @@
     </main>
 
     <main id="page-cards" hidden>
-      <header class="castle"><h1>Alle kaarten</h1></header>
+      <header class="castle"><h1 data-en="All cards">Alle kaarten</h1></header>
       <div class="filters">
-        <label for="search">Zoek<input id="search" type="search" placeholder="Naam of tekst" /></label>
-        <label for="set-filter">Doos<select id="set-filter"></select></label
-        ><label for="type-filter">Soort<select id="type-filter"></select></label>
+        <label for="search"><span data-en="Search">Zoek</span><input id="search" type="search" /></label>
+        <label for="set-filter"
+          ><span data-en="Set">Doos</span
+          ><select id="set-filter"></select></label
+        ><label for="type-filter"
+          ><span data-en="Type">Soort</span
+          ><select id="type-filter"></select
+        ></label>
         <label for="sort"
-          >Volgorde<select id="sort">
-            <option value="name">Naam</option>
-            <option value="cost">Prijs</option>
+          ><span data-en="Order">Volgorde</span
+          ><select id="sort">
+            <option value="name" data-en="Name">Naam</option>
+            <option value="cost" data-en="Price">Prijs</option>
           </select></label
         >
       </div>
@@ -148,9 +172,12 @@
     </main>
 
     <main id="page-my-sets" hidden>
-      <header class="castle"><h1 id="my-sets-title">Mijn dozen</h1></header>
+      <header class="castle"><h1 id="my-sets-title"></h1></header>
       <p id="my-sets-intro"></p>
-      <p class="hint">
+      <p
+        class="hint"
+        data-en="Not sure which edition? If your base game has Artisan, you have the 2nd edition. If it has Adventurer, you have the 1st. If you have cards from both, choose Both."
+      >
         Twijfel je over de editie? Zit Ambachtsman in je basisspel, dan heb je de 2e editie. Zit Avonturier
         erin, dan heb je de 1e. Heb je kaarten uit allebei, kies dan Allebei.
       </p>
@@ -161,10 +188,11 @@
     <dialog id="name-dialog" aria-labelledby="name-title">
       <form id="name-form">
         <h2 id="name-title"></h2>
-        <label for="name">Naam van het spel</label
+        <label for="name" data-en="Name of the game">Naam van het spel</label
         ><input id="name" maxlength="60" autocomplete="off" required />
         <div class="row">
-          <button class="gold">Bewaar</button><button type="button" id="name-cancel">Annuleer</button>
+          <button class="gold" data-en="Save">Bewaar</button
+          ><button type="button" id="name-cancel" data-en="Cancel">Annuleer</button>
         </div>
       </form>
     </dialog>
@@ -177,8 +205,9 @@
     </div>
     <div class="bar" id="choose-bar">
       <div>
-        <button id="suggest">Nieuw voorstel</button><button id="save">Bewaar</button
-        ><button id="play" class="gold">Spelen</button>
+        <button id="suggest" data-en="New suggestion">Nieuw voorstel</button
+        ><button id="save" data-en="Save">Bewaar</button
+        ><button id="play" class="gold" data-en="Play">Spelen</button>
       </div>
     </div>
     <script type="module" src="js/main.js"></script>

@@ -50,6 +50,11 @@ main > .castle {
     0 2px 3px #000,
     0 0 14px #000;
 }
+@media (max-width: 480px) {
+  .castle h1 {
+    font-size: 27px;
+  }
+}
 @media (max-width: 374px) {
   .site-nav a {
     font-size: 15px;
@@ -65,4 +70,35 @@ main > .castle {
   .castle h1 {
     font-size: 44px;
   }
+}
+
+/* The language buttons, at the top right of the castle. */
+body {
+  position: relative;
+}
+.languages {
+  position: absolute;
+  top: 62px;
+  right: max(12px, calc(50% - 564px));
+  z-index: 2;
+  display: flex;
+}
+.languages button {
+  min-width: 44px;
+  min-height: 40px;
+  padding: 0 8px;
+  border: 2px solid #b08a3a;
+  border-radius: 6px 0 0 6px;
+  background: #14234dd9;
+  color: var(--cream);
+  font: 700 15px/1 var(--serif);
+  cursor: pointer;
+}
+.languages button + button {
+  border-left: 0;
+  border-radius: 0 6px 6px 0;
+}
+.languages button[aria-pressed='true'] {
+  background: #f4e8cb;
+  color: #2b1a10;
 }
