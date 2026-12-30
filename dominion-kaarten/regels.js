@@ -175,7 +175,7 @@ const NEEDS = {
 };
 
 const BASIS = [
- ['Je beurt', 'Eerst de actiefase: speel 1 actiekaart, en meer als je +acties krijgt. Dan de koopfase: speel je geldkaarten en koop 1 kaart, en meer met een extra koop. Leg daarna alles af wat je speelde en nog in je hand hebt, en trek 5 nieuwe kaarten.'],
+ ['Je beurt', 'Eerst de actiefase: speel 1 actiekaart, en meer als je +acties krijgt. Dan de koopfase: speel je geldkaarten en koop 1 kaart, en 1 meer voor elke +1 aanschaf (een extra koop). Leg daarna alles af wat je speelde en nog in je hand hebt, en trek 5 nieuwe kaarten.'],
  ['Kopen en pakken', 'Kopen doe je met geld in je koopfase. Pakken is gratis, omdat een kaart dat zegt. Allebei gaan naar je aflegstapel, tenzij er iets anders staat.'],
  ['Afleggen en vernietigen', 'Afgelegde kaarten komen terug als je schudt. Vernietigde kaarten zijn voorgoed uit je deck en liggen op een eigen stapel.'],
  ['Trekstapel leeg', 'Schud je aflegstapel en ga verder met trekken.'],
