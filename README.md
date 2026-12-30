@@ -12,6 +12,6 @@ Both used to be published here (until December 2026). What is left of them:
 
 `dominion-kaarten/` is a small Dutch card picker, copied here from a private repository.
 
-`dominion-doosmaker/` makes 3D-printable storage boxes for Dominion cards (Dutch and English), also copied from there. Its design is a remix under CC BY-NC-SA 4.0; the page names the original makers.
+`dominion-box-maker/` makes 3D-printable storage boxes for Dominion cards (Dutch and English), also copied from there. Its design is a remix under CC BY-NC-SA 4.0; the page names the original makers.
 
 The Pages workflow publishes `index.html`, `404.html`, `handover.js` and those four folders.
