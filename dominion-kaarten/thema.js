@@ -19,3 +19,10 @@ const EMBLEEM={
  Actie:'<path d="M6 12l9 9 9-14 9 14 9-9-4 23H10zM10 38h28v4H10z"/>'};
 const emblem=(types,roles='')=>{const k=['Vloek','Ruïne','Onderdak','Aanval','Duurzaam','Reactie','Geld','Overwinning'].find(t=>types.includes(t))||[...'vtdb'].find(r=>roles.includes(r))||'Actie';
   return `<svg viewBox="0 0 48 48" fill="currentColor" fill-rule="evenodd" aria-hidden="true">${EMBLEEM[k]}</svg>`};
+// Elke doos een eigen kleur (style.css, .set) en symbool.
+const DOOS={
+ basis:'<path d="M6 42V12h6v5h5v-5h5v5h4v-5h5v5h5v-5h6v30H29v-9a5 5 0 0 0-10 0v9z"/>',
+ intrige:'<path d="M4 13c13-5 27-5 40 0 1 14-6 24-20 24S3 27 4 13zM11 21c2 6 8 6 10 2-3-3-7-4-10-2zm26 0c-3-2-7-1-10 2 2 4 8 4 10-2z"/>',
+ donker:'<path d="M25 2c2 6 10 9 10 17 0 6-5 9-11 9s-11-3-11-9c0-4 3-6 4-10 2 1 3 3 3 5 3-3 5-7 5-12z"/><path d="M16 30h16l-5 16h-6z"/>',
+ zeilen:'<path d="M23 4v26H7C12 23 17 14 23 4zM27 8c7 5 12 13 13 22H27zM4 34h40c-2 6-6 9-11 9H14c-5 0-8-3-10-9z"/>'};
+const doos=(set,extra='')=>`<span class="set s-${set}"><svg viewBox="0 0 48 48" fill="currentColor" fill-rule="evenodd" aria-hidden="true">${DOOS[set]}</svg>${SETS[set]}${extra}</span>`;
