@@ -110,6 +110,53 @@ button {
   border-color: var(--gold);
   font-weight: 700;
 }
+.row button svg {
+  width: 18px;
+  height: 18px;
+  margin: 0 7px 0 -2px;
+  vertical-align: -3px;
+}
+/* A tick for buttons that go on and off by themselves; without it you choose one of the group. */
+.toggles [aria-pressed='true']::after {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 12px;
+  margin: 0 3px 1px 10px;
+  border: solid;
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+/* One choice out of a few, as one row. */
+.segments {
+  display: flex;
+  width: 100%;
+  max-width: 420px;
+  overflow: hidden;
+  border: 2px solid #b08a3a;
+  border-radius: 6px;
+}
+.segments button {
+  flex: 1 1 auto;
+  padding: 0 4px;
+  border-radius: 0;
+  background: var(--royal);
+  color: var(--cream);
+  font-size: 15px;
+}
+.segments button + button {
+  border-left: 1px solid #b08a3a;
+}
+.segments [aria-pressed='true'] {
+  background: var(--page);
+  color: var(--ink);
+  font-weight: 700;
+}
+.segments :focus-visible {
+  outline-offset: -5px;
+  outline-color: currentColor;
+  box-shadow: none;
+}
 #install-section {
   margin-bottom: 16px;
 }
@@ -495,13 +542,14 @@ dialog::backdrop {
   background: var(--page);
   color: var(--ink);
   font-weight: 700;
+  white-space: nowrap;
 }
 .bar #suggest,
 .bar #start {
-  flex: 1;
+  flex: 1 1 auto;
 }
 .bar #play {
-  flex: 1;
+  flex: 1 1 auto;
   background: linear-gradient(#ffdd7c, #d99f24);
   font-size: 19px;
 }
@@ -525,6 +573,32 @@ dialog::backdrop {
     top: 64px;
     max-height: calc(100vh - 72px);
     overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #a9803a transparent;
+  }
+  /* The choices on the left, the game they lead to on the right. */
+  #page-choose:not([hidden]) {
+    display: grid;
+    grid-template: auto auto auto 1fr / 340px minmax(0, 1fr);
+    column-gap: 32px;
+  }
+  #page-choose > .castle,
+  #install-section {
+    grid-column: 1 / -1;
+  }
+  #choices {
+    grid-area: 3 / 1;
+  }
+  #page-choose > details {
+    grid-area: 4 / 1;
+    align-self: start;
+  }
+  #suggestion {
+    grid-area: 3 / 2 / 5;
+  }
+  #choices > :first-child,
+  #suggestion > section {
+    margin-top: 0;
   }
   #card-grid {
     grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
@@ -824,9 +898,6 @@ main a:not(.wiki) {
 #set-list li.is-owned {
   border-color: var(--gold);
 }
-#set-list .row {
-  margin-top: 8px;
-}
 #saved-games {
   list-style: none;
   margin: 0;
@@ -942,7 +1013,8 @@ button:disabled {
   font-size: 15px;
   margin-top: 4px;
 }
-#set-list .row {
+#set-list .segments {
+  max-width: none;
   margin-top: auto;
 }
 #set-list .wiki {

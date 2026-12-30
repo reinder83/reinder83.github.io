@@ -29,12 +29,19 @@
   color: #ffd877;
 }
 .castle {
-  height: 168px;
+  height: 200px;
   margin: 0 0 18px;
   display: flex;
   align-items: flex-end;
-  background: #1d1420 url(../images/castle.svg) center bottom/cover;
+  background: #1d1420 url(../images/castle.webp) center 28% / cover;
   border-bottom: 4px solid var(--gold);
+}
+/* On the pages where you work, the castle leaves more room. It grows with a long title,
+   and the padding keeps that title below the language buttons. */
+.castle.is-low {
+  height: auto;
+  min-height: 132px;
+  padding-top: 50px;
 }
 main > .castle {
   margin: 0 calc(50% - 50vw) 18px; /* as wide as the window */
@@ -65,7 +72,10 @@ main > .castle {
     flex-basis: 0;
   }
   .castle {
-    height: 210px;
+    height: 300px;
+  }
+  .castle.is-low {
+    min-height: 180px;
   }
   .castle h1 {
     font-size: 44px;

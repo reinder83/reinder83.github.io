@@ -20,6 +20,13 @@ export function createButton(text, onclick, isOn) {
   return button;
 }
 
+// Draws a group of buttons again, and keeps the keyboard focus on the same button.
+export function replaceButtons(id, ...buttons) {
+  const focused = [...element(id).children].indexOf(document.activeElement);
+  element(id).replaceChildren(...buttons);
+  if (focused >= 0) buttons[focused]?.focus();
+}
+
 const toCssName = (text) =>
   text
     .toLowerCase()
@@ -79,6 +86,8 @@ export function emblem({ types, roles }) {
 }
 
 // ---------- Labels ----------
+
+export const setIcon = (set) => svg(SET_ICONS[set]);
 
 const setNames = Object.fromEntries(ALL_SETS.map(({ id, en, nl }) => [id, t(en, nl)]));
 export const setName = (set) => setNames[set];

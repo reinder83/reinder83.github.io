@@ -29,6 +29,7 @@ import {
   usesShelters,
 } from '../setup.js';
 import { changeGame, state } from '../state.js';
+import { renderPlayers } from './choose.js';
 
 const renderCard = (card) => `
   <article class="framed card" style="${frameStyle(card)}" id="${cardAnchor(card)}">
@@ -134,7 +135,7 @@ export function renderGame() {
   const { title, why } = describeGame();
   element('game-title').textContent = title;
   element('game-why').textContent = why;
-  element('game-players').value = state.players;
+  renderPlayers('game-players');
   renderSetup(cards);
   renderJumpButtons([...cards, ...landscapes], extra.length > 0);
 

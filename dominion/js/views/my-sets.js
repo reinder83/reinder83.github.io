@@ -46,7 +46,7 @@ function renderSet({ id, hasEditions }, onChange) {
   };
   const buttons = create(
     'div',
-    { className: 'row small', role: 'group', ariaLabel: setName(id) },
+    { className: 'segments', role: 'group', ariaLabel: setName(id) },
     createButton(t('No', 'Niet'), choose(0), !owned),
     ...(hasEditions ? EDITIONS : WITHOUT_EDITIONS).map(([text, editions]) =>
       createButton(text, choose(editions), hasEditions ? owned === editions : owned > 0),

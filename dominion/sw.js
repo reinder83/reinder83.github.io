@@ -5,7 +5,7 @@ const FILES = [
   './',
   'css/header.css',
   'css/style.css',
-  'images/castle.svg',
+  'images/castle.webp',
   'images/icon-192.png',
   'images/icon.png',
   'images/wood.svg',

@@ -90,9 +90,6 @@ function start() {
   startChoose();
   startAllCards();
   startInstall();
-  for (const id of ['players', 'game-players']) {
-    element(id).onchange = ({ target }) => changeState({ players: Number(target.value) });
-  }
   element('start').onclick = () => {
     location.hash = 'choose';
   };

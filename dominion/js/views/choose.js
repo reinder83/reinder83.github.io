@@ -9,6 +9,8 @@ import {
   emblem,
   frameStyle,
   priceIcons,
+  replaceButtons,
+  setIcon,
   setLabel,
   setName,
   typeLabels,
@@ -30,17 +32,19 @@ const toggle = (items, item) =>
   items.includes(item) ? items.filter((other) => other !== item) : [...items, item];
 
 function renderSets() {
-  const buttons = ownedSets().map(({ id }) =>
-    createButton(
+  const buttons = ownedSets().map(({ id }) => {
+    const button = createButton(
       setName(id),
       () => {
         state.skippedSets = toggle(state.skippedSets, id);
         suggestGame();
       },
       !state.skippedSets.includes(id),
-    ),
-  );
-  element('sets').replaceChildren(...buttons);
+    );
+    button.insertAdjacentHTML('afterbegin', setIcon(id));
+    return button;
+  });
+  replaceButtons('sets', ...buttons);
 }
 
 function chooseStyle(style) {
@@ -59,7 +63,7 @@ function renderStyles() {
   const styles = Object.entries(STYLES).map(([id, { name }]) =>
     createButton(name, () => chooseStyle(id), state.style === id),
   );
-  element('styles').replaceChildren(...styles);
+  replaceButtons('styles', ...styles);
 
   const options = [createButton(t('With Attacks', 'Met aanvallen'), toggleAttacks, state.withAttacks)];
   if (hasLandscapes()) {
@@ -67,8 +71,18 @@ function renderStyles() {
       createButton(t('With landscape cards', 'Met liggende kaarten'), toggleLandscapes, state.withLandscapes),
     );
   }
-  element('style-options').replaceChildren(...options);
+  replaceButtons('style-options', ...options);
   element('landscape-hint').hidden = !hasLandscapes();
+}
+
+const PLAYERS = [2, 3, 4, 5, 6];
+
+// The same buttons are on the page of the game.
+export function renderPlayers(id) {
+  const buttons = PLAYERS.map((players) =>
+    createButton(String(players), () => changeState({ players }), state.players === players),
+  );
+  replaceButtons(id, ...buttons);
 }
 
 function renderCard(card, { isLocked = false, onLock, onSwap }) {
@@ -183,7 +197,7 @@ function saveName(event) {
 export function renderChoose() {
   renderSets();
   renderStyles();
-  element('players').value = state.players;
+  renderPlayers('players');
 
   const isComplete = state.game.cards.length === GAME_SIZE;
   element('too-few').hidden = isComplete;
@@ -194,7 +208,8 @@ export function renderChoose() {
   element('title').textContent = title;
   element('why').textContent = why;
   element('save').textContent = saved ? t('Saved', 'Bewaard') : t('Save', 'Bewaar');
-  element('text-option').replaceChildren(
+  replaceButtons(
+    'text-option',
     createButton(
       t('Card explanations', 'Uitleg bij kaarten'),
       () => changeState({ showTexts: !state.showTexts }),

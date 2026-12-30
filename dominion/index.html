@@ -28,68 +28,64 @@
 
     <main id="page-choose">
       <header class="castle"><h1 data-en="What shall we play?">Wat spelen we?</h1></header>
-      <div id="install-section" hidden>
-        <button id="install" class="gold" data-en="Install as app">Installeer als app</button>
+      <div id="install-section" class="row" hidden>
+        <button id="install" data-en="Install as app">Installeer als app</button>
         <p id="install-help" role="status"></p>
       </div>
-      <section class="step">
-        <h2 data-en="1. Which boxes take part?">1. Welke dozen doen mee?</h2>
-        <div class="row" id="sets"></div>
-        <p class="hint"><a href="#my-sets" data-en="Change my sets">Mijn dozen wijzigen</a></p>
-      </section>
-      <section class="step">
-        <h2 data-en="2. What kind of game?">2. Wat voor spel?</h2>
-        <div class="row" id="styles"></div>
-        <div class="row" id="style-options"></div>
+      <div id="choices">
+        <section class="step">
+          <h2 data-en="1. Which boxes take part?">1. Welke dozen doen mee?</h2>
+          <div class="row toggles" id="sets"></div>
+          <p class="hint"><a href="#my-sets" data-en="Change my sets">Mijn dozen wijzigen</a></p>
+        </section>
+        <section class="step">
+          <h2 data-en="2. What kind of game?">2. Wat voor spel?</h2>
+          <div class="row" id="styles"></div>
+          <div class="row toggles" id="style-options"></div>
+          <p
+            class="hint"
+            id="landscape-hint"
+            hidden
+            data-en="Landscape cards are, for example, Events and Projects. They lie next to the Supply and give a game something extra."
+          >
+            Liggende kaarten zijn bijvoorbeeld Gebeurtenissen en Projecten. Ze liggen naast de voorraad en
+            geven een spel iets extra.
+          </p>
+        </section>
+        <section class="step">
+          <h2 id="players-title" data-en="3. How many players?">3. Met hoeveel spelers?</h2>
+          <div class="segments" id="players" role="group" aria-labelledby="players-title"></div>
+        </section>
+      </div>
+      <div id="suggestion">
         <p
-          class="hint"
-          id="landscape-hint"
+          id="too-few"
+          class="panel"
           hidden
-          data-en="Landscape cards are, for example, Events and Projects. They lie next to the Supply and give a game something extra."
+          data-en='There are too few cards to choose from. Let more boxes take part in step 1, or add one under <a href="#my-sets">My sets</a>.'
         >
-          Liggende kaarten zijn bijvoorbeeld Gebeurtenissen en Projecten. Ze liggen naast de voorraad en geven
-          een spel iets extra.
+          Er zijn te weinig kaarten om uit te kiezen. Laat bij stap 1 meer dozen meedoen, of voeg er een toe
+          bij
+          <a href="#my-sets">Mijn dozen</a>.
         </p>
-      </section>
-      <section class="step">
-        <h2 data-en="3. How many players?">3. Met hoeveel spelers?</h2>
-        <label for="players" class="field"
-          ><span data-en="Number of players">Aantal spelers</span>
-          <select id="players">
-            <option>2</option>
-            <option>3</option>
-            <option>4</option>
-            <option>5</option>
-            <option>6</option>
-          </select></label
-        >
-      </section>
-      <p
-        id="too-few"
-        class="panel"
-        hidden
-        data-en='There are too few cards to choose from. Let more boxes take part in step 1, or add one under <a href="#my-sets">My sets</a>.'
-      >
-        Er zijn te weinig kaarten om uit te kiezen. Laat bij stap 1 meer dozen meedoen, of voeg er een toe bij
-        <a href="#my-sets">Mijn dozen</a>.
-      </p>
-      <section id="result">
-        <h2 id="title"></h2>
-        <p id="why"></p>
-        <div class="row" id="text-option"></div>
-        <ul id="kingdom" class="list"></ul>
-        <p
-          class="hint"
-          data-en="A card you hold stays when you ask for a new suggestion. Swap gives you a different card instead."
-        >
-          Een vastgehouden kaart blijft staan bij een nieuw voorstel. Met Wissel krijg je er een andere kaart
-          voor.
-        </p>
-        <div id="landscape-section">
-          <h2 data-en="Next to the Supply">Naast de voorraad</h2>
-          <ul id="landscapes" class="list"></ul>
-        </div>
-      </section>
+        <section id="result">
+          <h2 id="title"></h2>
+          <p id="why"></p>
+          <div class="row toggles" id="text-option"></div>
+          <ul id="kingdom" class="list"></ul>
+          <p
+            class="hint"
+            data-en="A card you hold stays when you ask for a new suggestion. Swap gives you a different card instead."
+          >
+            Een vastgehouden kaart blijft staan bij een nieuw voorstel. Met Wissel krijg je er een andere
+            kaart voor.
+          </p>
+          <div id="landscape-section">
+            <h2 data-en="Next to the Supply">Naast de voorraad</h2>
+            <ul id="landscapes" class="list"></ul>
+          </div>
+        </section>
+      </div>
       <details>
         <summary data-en="Saved games">Bewaarde spellen</summary>
         <ul id="saved-games"></ul>
@@ -97,22 +93,14 @@
     </main>
 
     <main id="page-game" hidden>
-      <header class="castle"><h1 id="game-title"></h1></header>
+      <header class="castle is-low"><h1 id="game-title"></h1></header>
       <p id="game-why"></p>
       <div class="columns">
         <aside>
           <section class="panel">
             <h2 data-en="Setup">Klaarleggen</h2>
-            <label for="game-players" class="field"
-              ><span data-en="Number of players">Aantal spelers</span>
-              <select id="game-players">
-                <option>2</option>
-                <option>3</option>
-                <option>4</option>
-                <option>5</option>
-                <option>6</option>
-              </select></label
-            >
+            <h3 id="game-players-title" data-en="Number of players">Aantal spelers</h3>
+            <div class="segments" id="game-players" role="group" aria-labelledby="game-players-title"></div>
             <h3 data-en="From these boxes">Uit deze dozen</h3>
             <div class="row" id="used-sets"></div>
             <ul class="plain" id="setup"></ul>
@@ -149,7 +137,7 @@
     </main>
 
     <main id="page-cards" hidden>
-      <header class="castle"><h1 data-en="All cards">Alle kaarten</h1></header>
+      <header class="castle is-low"><h1 data-en="All cards">Alle kaarten</h1></header>
       <div class="filters">
         <label for="search"><span data-en="Search">Zoek</span><input id="search" type="search" /></label>
         <label for="set-filter"
@@ -172,7 +160,7 @@
     </main>
 
     <main id="page-my-sets" hidden>
-      <header class="castle"><h1 id="my-sets-title"></h1></header>
+      <header class="castle is-low"><h1 id="my-sets-title"></h1></header>
       <p id="my-sets-intro"></p>
       <p
         class="hint"
