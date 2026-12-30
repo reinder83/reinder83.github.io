@@ -1,4 +1,5 @@
-// Wat een kaart geeft, als label. K kaart, A actie, B aanschaf, G geld (+), W waarde van een geldkaart, P punten. * = hangt ervan af.
+// Wat een kaart geeft, als label. K kaart, A actie, B aanschaf, G geld (+), W waarde van een geldkaart, P punten.
+// C geldkist, D dorpsbewoner, F dienst, V puntenfiche, S zon van de Profetie, X schuld. * = hangt ervan af.
 // Eerst wat je altijd krijgt, na ? wat je soms krijgt of kiest, na > wat je volgende beurt krijgt.
 const BONUS = Object.fromEntries(`Kelder|A1 ? K*
 Slotgracht|K2
@@ -114,9 +115,10 @@ Krankzinnige|A2 ? K*
 Huurling|? K2 G2
 Necropolis|A2
 Verwilderd Landgoed|? K1`.split('\n').map(l => l.split('|')));
-const BONUSNAAM = {K:['kaart','kaarten','d'], A:['actie','acties','v'], B:['aanschaf','aanschaf','b'], G:['geld','geld','Geld'], W:['geld','geld','Geld'], P:['punt','punten','Overwinning']};
+const BONUSNAAM = {K:['kaart','kaarten','d'], A:['actie','acties','v'], B:['aanschaf','aanschaf','b'], G:['geld','geld','Geld'], W:['geld','geld','Geld'], P:['punt','punten','Overwinning'],
+ C:['geldkist','geldkisten','b'], D:['dorpsbewoner','dorpsbewoners','v'], F:['dienst','diensten','F'], V:['puntenfiche','puntenfiches','Overwinning'], S:['zon','zonnen','S'], X:['schuld','schuld','X']};
 const badge = (code, extra = '') => { const [one, more, icon] = BONUSNAAM[code[0]], n = code.slice(1);
-  const text = n === '*' ? (code[0] === 'P' ? more : '+ ' + more) : ('WP'.includes(code[0]) ? '' : '+') + n + ' ' + (Math.abs(n) === 1 ? one : more);
+  const text = n === '*' ? (code[0] === 'P' ? more : '+ ' + more) : ('WPX'.includes(code[0]) ? '' : code[0] === 'S' ? '-' : '+') + n + ' ' + (Math.abs(n) === 1 ? one : more);
   return `<i class="b${code[0]}${extra}"><svg viewBox="0 0 48 48" fill="currentColor" fill-rule="evenodd" aria-hidden="true">${EMBLEEM[icon]}</svg>${text}</i>`; };
 const bonus = c => { const [rest, later = ''] = (BONUS[c.name] || '').split('>'), [now, maybe = ''] = rest.split('?');
   const row = (codes, label, cls) => { const l = codes.trim().split(' ').filter(Boolean); return l.length ? `<span class="bon">${label ? `<em>${label}</em>` : ''}${l.map(x => badge(x, cls)).join('')}</span>` : ''; };

@@ -136,7 +136,7 @@ Zeerover|5|2|a
 Piraat|5|2|
 Zeekol|5|2|da`};
 
-const SETS = {basis:'Basisspel', intrige:'Intrige', donker:'Donkere Middeleeuwen', zeilen:'Hijs de Zeilen'};
+const SETS = {basis:'Basisspel', intrige:'Intrige', zeilen:'Hijs de Zeilen', alchemisten:'De Alchemisten', welvaart:'Welvaart', overvloed:'Overvloed', gilden:'De Gilden', achterland:'Het Achterland', donker:'Donkere Middeleeuwen', avonturen:'Avonturen', keizerrijken:'Keizerrijken', nocturne:'Nocturne', renaissance:'Renaissance', menagerie:'Menagerie', bondgenoten:'Bondgenoten', plunderen:'Plunderen', risingsun:'Rising Sun', promo:'Promokaarten'};
 const CARDS = Object.entries(DATA).flatMap(([set, t]) => t.split('\n').map(l => {
   const [name, cost, ed, roles] = l.split('|');
   return {name, cost:+cost, ed:+ed, roles, set};
