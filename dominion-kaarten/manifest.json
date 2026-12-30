@@ -4,8 +4,8 @@
  "lang": "nl",
  "start_url": "./",
  "display": "standalone",
- "background_color": "#1b3a8f",
- "theme_color": "#1b3a8f",
+ "background_color": "#3a2213",
+ "theme_color": "#14234d",
  "icons": [
   {
    "src": "icon-192.png",

@@ -56,7 +56,7 @@ const kinds=c=>c.types||typesOf(c.name), short=c=>c.text||UITLEG[c.name];
 const chips=c=>`<span class="ty">${kinds(c).map(t=>`<i class="${t}">${t}</i>`).join('')}</span>`;
 const list=c=>`<ul>${DETAILS[c.name].map(t=>`<li>${t}</li>`).join('')}</ul>`;
 const ALL=[...CARDS,...EXTRA], byAll=Object.fromEntries(ALL.map(c=>[c.name,c]));
-const article=c=>`<article class="card" id="k-${slug(c.name)}"><div class="top">${pic(c)}<div><h3>${c.name}</h3>${chips(c)}<small>${SETS[c.set]}</small></div></div><p>${short(c)}</p>${list(c)}${link(c)}</article>`;
+const article=c=>`<article class="card dc" style="${frame(kinds(c))}" id="k-${slug(c.name)}"><div class="top">${pic(c)}<div><h3>${c.name}</h3>${chips(c)}<small>${SETS[c.set]}</small></div>${emblem(kinds(c),c.roles)}</div><p>${short(c)}</p>${list(c)}${link(c)}</article>`;
 const dl=rows=>rows.map(([t,d])=>`<dt>${t}</dt><dd>${d}</dd>`).join('');
 function drawGame(){
   $('gTitle').textContent=$('title').textContent;$('gWhy').textContent=$('why').textContent;
@@ -79,10 +79,11 @@ function drawGrid(){
   const hit=ALL.filter(c=>(!set||(set==='own'?c.extra||own.has(c.name):c.set===set))&&(!ty||kinds(c).includes(ty))&&(!q||plain(c.name+' '+short(c)+' '+DETAILS[c.name].join(' ')).includes(q)))
     .sort((a,b)=>(q?plain(b.name).includes(q)-plain(a.name).includes(q):0)||(cost?a.cost-b.cost:0)||a.name.localeCompare(b.name,'nl'));
   $('count').textContent=hit.length===1?'1 kaart':hit.length+' kaarten';
-  $('grid').innerHTML=hit.map(c=>`<button data-n="${c.name}"><b>${pic(c)}${c.name}</b>${chips(c)}</button>`).join('')}
+  $('grid').innerHTML=hit.map(c=>`<button class="dc" style="${frame(kinds(c))}" data-n="${c.name}"><b>${c.name}</b><span class="art">${emblem(kinds(c),c.roles)}</span><span class="low">${pic(c)}${chips(c)}</span></button>`).join('')}
 function show(c){
   const ed=c.ed?` · alleen ${c.ed}e editie`:'';
-  $('dBody').innerHTML=`<div class="in"><h2 id="dName">${c.name}</h2>${chips(c)}<small>${SETS[c.set]}${ed} · kost ${c.cost}</small><p>${short(c)}</p>${list(c)}${link(c)}</div>`;
+  $('dlg').style.cssText=frame(kinds(c));
+  $('dBody').innerHTML=`<div class="art">${emblem(kinds(c),c.roles)}</div><div class="in"><h2 id="dName">${c.name}</h2>${chips(c)}<small>${SETS[c.set]}${ed} · kost ${c.cost}</small><p>${short(c)}</p>${list(c)}${link(c)}</div>`;
   const b=[btn('Sluit',false,()=>$('dlg').close())];
   if(pool().includes(c)&&!s.game.includes(c.name)){const free=s.game.filter(n=>!s.lock.includes(n));
     if(free.length){const a=btn('Zet in mijn spel',false,()=>{const out=shuffle(free)[0];s.game=s.game.map(n=>n===out?c.name:n);s.lock=[...s.lock,c.name];draw();a.replaceWith(Object.assign(document.createElement('span'),{textContent:`Toegevoegd in plaats van ${out}.`}))});a.className='add';b.unshift(a)}}
@@ -94,7 +95,7 @@ function draw(){
   $('title').textContent=ok?c.name:st?st.label:s.mode==='random'?'Willekeurig spel':'Gebalanceerd spel';
   $('why').textContent=ok?c.why||'Een aanbevolen set van 10 kaarten uit de spelregels.':st?st.why:s.mode==='random'?'Tien kaarten, puur op geluk.':'Een mix van goedkoop en duur, met zo veel mogelijk extra acties, trekken, opruimen en een extra koop.';
   $('cards').replaceChildren(...s.game.map(n=>byName[n]).sort((a,b)=>a.cost-b.cost||a.name.localeCompare(b.name,'nl')).map(c=>{
-    const li=document.createElement('li'),k=s.lock.includes(c.name);li.className=k?'lock':'';
+    const li=document.createElement('li'),k=s.lock.includes(c.name);li.className=k?'lock':'';li.style.cssText=frame(kinds(c));
     const inf=[SETS[c.set],...[...c.roles].filter(r=>!'ap'.includes(r)).map(r=>ROLE[r]),k&&'vastgehouden'].filter(Boolean).join(' · ');
     li.innerHTML=`<button class="pick" aria-pressed="${k}">${pic(c)}<span class="txt"><b>${c.name}</b>${chips(c)}<small>${inf}</small>${s.explain?`<p>${UITLEG[c.name]}</p>`:''}</span></button><button class="swap" aria-label="Wissel ${c.name}">Wissel</button>`;
     li.firstChild.onclick=()=>{s.lock=k?s.lock.filter(x=>x!==c.name):[...s.lock,c.name];draw()};
