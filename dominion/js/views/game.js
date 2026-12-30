@@ -1,0 +1,140 @@
+// The page with everything for the chosen game: what to put ready, the cards and the rules.
+import { byCost, findCards, hasType, isKingdomCard } from '../cards.js';
+import { BASIC_RULES, GROUP_RULES, OVERPAY_RULE, SPLIT_PILE_RULE, TOKENS, TYPES } from '../data/texts.js';
+import {
+  badges,
+  cardAnchor,
+  create,
+  createButton,
+  definitions,
+  detailList,
+  element,
+  emblem,
+  frameStyle,
+  priceIcons,
+  setLabel,
+  typeLabels,
+  wikiLink,
+} from '../html.js';
+import { ALL_SETS } from '../my-sets.js';
+import { cardsInGame, describeGame } from '../picker.js';
+import {
+  canUseColonies,
+  canUseShelters,
+  extraCards,
+  neededParts,
+  setupSteps,
+  usesColonies,
+  usesShelters,
+} from '../setup.js';
+import { changeGame, state } from '../state.js';
+
+const renderCard = (card) => `
+  <article class="framed card" style="${frameStyle(card)}" id="${cardAnchor(card)}">
+    <div class="top">
+      ${priceIcons(card)}
+      <div><h3>${card.name}</h3>${setLabel(card.set)}${typeLabels(card)}</div>
+      ${emblem(card)}
+    </div>
+    ${badges(card)}<p>${card.text}</p>${detailList(card)}${wikiLink(card)}
+  </article>`;
+
+function renderSetup(cards) {
+  element('used-sets').innerHTML = ALL_SETS.map(({ id }) => [
+    id,
+    cards.filter((card) => card.set === id).length,
+  ])
+    .filter(([, count]) => count)
+    .map(([id, count]) => setLabel(id, `: ${count}`))
+    .join('');
+  element('setup').innerHTML = setupSteps()
+    .map((step) => `<li>${step}</li>`)
+    .join('');
+
+  const options = [];
+  const addOption = (explanation, name, isOn, change) =>
+    options.push(
+      create('p', { textContent: explanation }),
+      createButton(name, () => changeGame(change), isOn),
+    );
+  if (canUseShelters()) {
+    const isOn = usesShelters();
+    addOption('Onderdak mag bij Donkere Middeleeuwen, maar is nooit nodig.', 'Met Onderdak spelen', isOn, {
+      shelters: !isOn,
+    });
+  }
+  if (canUseColonies()) {
+    const isOn = usesColonies();
+    addOption(
+      'Kolonies en Platina mogen bij Welvaart, maar zijn nooit nodig. Het spel duurt er langer door.',
+      'Met Kolonies spelen',
+      isOn,
+      { colonies: !isOn },
+    );
+  }
+  element('setup-options').hidden = !options.length;
+  element('setup-options').replaceChildren(...options);
+}
+
+function renderJumpButtons(cards, hasExtra) {
+  const jumpTo = (text, id) => createButton(text, () => element(id).scrollIntoView());
+  element('jump').replaceChildren(
+    ...cards.map((card) => jumpTo(card.name, cardAnchor(card))),
+    ...(hasExtra ? [jumpTo('Extra kaarten', 'extra-section')] : []),
+    jumpTo('Regels', 'rules'),
+    jumpTo('Basisregels', 'basic-rules'),
+  );
+}
+
+// Only the rules that this game needs.
+function rulesFor(cards, shown) {
+  const groups = {
+    duration: (card) => hasType(card, 'Duration'),
+    reaction: (card) => hasType(card, 'Reaction'),
+    doubleType: (card) => hasType(card, 'Victory') && card.types.length > 1,
+    onTrash: (card) => card.onTrash,
+  };
+  const groupRules = Object.entries(groups).flatMap(([group, belongs]) => {
+    const names = shown.filter((card) => isKingdomCard(card) && belongs(card)).map((card) => card.name);
+    const [title, text] = GROUP_RULES[group];
+    return names.length ? [[title, `${text}${names.join(', ')}.`]] : [];
+  });
+  const tokenRules = neededParts()
+    .filter(({ part }) => TOKENS[part])
+    .map(({ part }) => TOKENS[part].rule);
+  const typeRules = Object.entries(TYPES)
+    .filter(([type, [, text]]) => text && shown.some((card) => hasType(card, type)))
+    .map(([, [name, text]]) => [`Soort: ${name}`, text]);
+  return [
+    ...groupRules,
+    ...tokenRules,
+    ...(cardsInGame().some((card) => card.splitPile) ? [SPLIT_PILE_RULE] : []),
+    ...(cards.some((card) => card.text.includes('Betaal je bij het kopen meer')) ? [OVERPAY_RULE] : []),
+    ...typeRules,
+  ];
+}
+
+export function renderGame() {
+  const cards = findCards(state.game.cards).sort(byCost);
+  if (!cards.length) return;
+  const landscapes = findCards(state.game.landscapes);
+  const extra = extraCards();
+  const { title, why } = describeGame();
+  element('game-title').textContent = title;
+  element('game-why').textContent = why;
+  element('game-players').value = state.players;
+  renderSetup(cards);
+  renderJumpButtons([...cards, ...landscapes], extra.length > 0);
+
+  const sections = [
+    ['game-kingdom', cards],
+    ['game-landscapes', landscapes],
+    ['game-extra', extra],
+  ];
+  for (const [id, sectionCards] of sections) {
+    element(id).innerHTML = sectionCards.map(renderCard).join('');
+    element(id).parentElement.hidden = !sectionCards.length;
+  }
+  element('rule-list').innerHTML = definitions(rulesFor(cards, [...cards, ...landscapes, ...extra]));
+  element('basic-rule-list').innerHTML = definitions(BASIC_RULES);
+}

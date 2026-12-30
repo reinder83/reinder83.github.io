@@ -1,61 +1,19 @@
-<!DOCTYPE html>
-<html lang="nl"><head><meta charset="utf-8">
-<title>Dominion kaartkiezer</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#14234d">
-<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
-<link rel="stylesheet" href="style.css"></head><body>
-<nav id="nav"><div><a href="#kiezen">Kiezen</a><a href="#spel">Spel</a><a href="#kaarten">Kaarten</a><a href="#instellingen">Mijn dozen</a></div></nav>
-
-<main id="kiezen">
-<header class="hero"><h1>Wat spelen we?</h1></header>
-<div id="inst" hidden><button id="install" class="gold">Installeer als app</button><p id="how" role="status"></p></div>
-<section class="step"><h2>1. Welke dozen doen mee?</h2><div class="row" id="sets"></div><p class="hint"><a href="#instellingen">Mijn dozen wijzigen</a></p></section>
-<section class="step"><h2>2. Wat voor spel?</h2><div class="row" id="mode"></div><div class="row" id="att"></div>
-<p class="hint" id="landHint" hidden>Liggende kaarten zijn bijvoorbeeld Gebeurtenissen en Projecten. Ze liggen naast de voorraad en geven een spel iets extra.</p></section>
-<section class="step"><h2>3. Met hoeveel spelers?</h2>
-<label for="players" class="field">Aantal spelers <select id="players"><option>2<option>3<option>4<option>5<option>6</select></label></section>
-<p id="few" class="panel" hidden>Er zijn te weinig kaarten om uit te kiezen. Laat bij stap 1 meer dozen meedoen, of voeg er een toe bij <a href="#instellingen">Mijn dozen</a>.</p>
-<section id="result"><h2 id="title"></h2><p id="why"></p><div class="row" id="exp"></div><ul id="cards" class="list"></ul>
-<p class="hint">Tik op een kaart om hem vast te houden bij een nieuw voorstel.</p>
-<div id="landBox"><h2>Naast de voorraad</h2><ul id="lands" class="list"></ul></div></section>
-<details><summary>Bewaarde spellen</summary><ul id="fav"></ul></details>
-</main>
-
-<main id="spel" hidden>
-<header class="hero"><h1 id="gTitle"></h1></header><p id="gWhy"></p>
-<div class="cols"><aside>
-<section class="panel"><h2>Klaarleggen</h2><label for="players2" class="field">Aantal spelers <select id="players2"><option>2<option>3<option>4<option>5<option>6</select></label>
-<h3>Uit deze dozen</h3><div class="row" id="boxes"></div><ul class="plain" id="setup"></ul><div class="row" id="shelter"></div></section>
-<section class="panel"><h2>Snel naar</h2><div class="row small" id="jump"></div></section>
-</aside><div>
-<section><h2>De 10 kaarten</h2><div class="rules" id="gCards"></div></section>
-<section id="gLandsBox"><h2>Naast de voorraad</h2><div class="rules" id="gLands"></div></section>
-<section id="gExtraBox"><h2>Extra kaarten in dit spel</h2><div class="rules" id="gExtra"></div></section>
-<section id="gRules"><h2>Regels bij deze kaarten</h2><dl id="ruleList"></dl></section>
-<section id="gBasis"><h2>Basisregels</h2><dl id="basisList"></dl></section>
-</div></div>
-</main>
-
-<main id="kaarten" hidden>
-<header class="hero"><h1>Alle kaarten</h1></header>
-<div class="filters"><label for="q">Zoek<input id="q" type="search" placeholder="Naam of tekst"></label>
-<label for="fSet">Doos<select id="fSet"></select></label><label for="fType">Soort<select id="fType"></select></label>
-<label for="fSort">Volgorde<select id="fSort"><option value="name">Naam<option value="cost">Prijs</select></label></div>
-<p id="count" role="status"></p><div id="grid"></div>
-</main>
-
-<main id="instellingen" hidden>
-<header class="hero"><h1>Mijn dozen</h1></header>
-<p>Kies welke Dominion-dozen je hebt. Dit wordt bewaard op dit apparaat, en de doosmaker gebruikt dezelfde keuze.</p>
-<p class="hint">Twijfel je over de editie? Zit Ambachtsman in je basisspel, dan heb je de 2e editie. Zit Avonturier erin, dan heb je de 1e. Heb je kaarten uit allebei, kies dan Allebei.</p>
-<p id="mineCount" role="status"></p><ul id="mine"></ul>
-<section class="panel"><h2>Opbergdozen printen</h2><p>Met de doosmaker maak je voor elke doos een opbergdoos voor de 3D-printer, met een bakje per stapel.</p><p class="hint"><a href="../dominion-box-maker/">Naar de doosmaker</a></p></section>
-</main>
-
-<dialog id="nDlg" aria-labelledby="nTitle"><form id="nForm"><h2 id="nTitle"></h2><label for="nName">Naam van het spel</label><input id="nName" maxlength="60" autocomplete="off" required>
-<div class="row"><button class="gold">Bewaar</button><button type="button" id="nCancel">Annuleer</button></div></form></dialog>
-<dialog id="dlg" class="dc" aria-labelledby="dName"><div id="dBody"></div><div class="row" id="dBtns"></div></dialog>
-<div id="bar"><div><button id="go">Nieuw voorstel</button><button id="save">Bewaar</button><button id="play" class="gold">Spelen</button></div></div>
-<script src="my-sets.js"></script><script src="cards.js"></script><script src="uitleg.js"></script><script src="regels.js"></script><script src="sets.js"></script><script src="links.js"></script><script src="thema.js"></script><script src="bonus.js"></script><script src="uitbreidingen.js"></script><script src="aanbevolen.js"></script><script src="spelregels.js"></script>
-<script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <title>Dominion</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="/dominion/" />
+    <script>
+      // The pages inside the app have new names too.
+      const pages = { '#kiezen': '#choose', '#spel': '#game', '#kaarten': '#cards', '#instellingen': '#my-sets' };
+      location.replace('/dominion/' + (pages[location.hash] || ''));
+    </script>
+    <meta http-equiv="refresh" content="1;url=/dominion/" />
+  </head>
+  <body>
+    <p>Deze pagina is verhuisd. This page has moved: <a href="/dominion/">dominion</a></p>
+  </body>
+</html>

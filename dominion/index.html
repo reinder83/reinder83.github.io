@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <title>Dominion kaartkiezer</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#14234d" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" href="images/icon.png" />
+    <link rel="apple-touch-icon" href="images/icon.png" />
+    <link rel="stylesheet" href="css/header.css" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- The box maker has the same tabs, with the English text from data-en (3d-print/tools/build-web.js). -->
+    <nav id="nav" class="site-nav">
+      <div>
+        <a href="#choose" data-en="Choose">Kiezen</a><a href="#game" data-en="Game">Spel</a
+        ><a href="#cards" data-en="Cards">Kaarten</a><a href="#my-sets" data-en="My sets">Mijn dozen</a
+        ><a href="box-maker/" data-en="3D print">3D-print</a>
+      </div>
+    </nav>
+
+    <main id="page-choose">
+      <header class="castle"><h1>Wat spelen we?</h1></header>
+      <div id="install-section" hidden>
+        <button id="install" class="gold">Installeer als app</button>
+        <p id="install-help" role="status"></p>
+      </div>
+      <section class="step">
+        <h2>1. Welke dozen doen mee?</h2>
+        <div class="row" id="sets"></div>
+        <p class="hint"><a href="#my-sets">Mijn dozen wijzigen</a></p>
+      </section>
+      <section class="step">
+        <h2>2. Wat voor spel?</h2>
+        <div class="row" id="styles"></div>
+        <div class="row" id="style-options"></div>
+        <p class="hint" id="landscape-hint" hidden>
+          Liggende kaarten zijn bijvoorbeeld Gebeurtenissen en Projecten. Ze liggen naast de voorraad en geven
+          een spel iets extra.
+        </p>
+      </section>
+      <section class="step">
+        <h2>3. Met hoeveel spelers?</h2>
+        <label for="players" class="field"
+          >Aantal spelers
+          <select id="players">
+            <option>2</option>
+            <option>3</option>
+            <option>4</option>
+            <option>5</option>
+            <option>6</option>
+          </select></label
+        >
+      </section>
+      <p id="too-few" class="panel" hidden>
+        Er zijn te weinig kaarten om uit te kiezen. Laat bij stap 1 meer dozen meedoen, of voeg er een toe bij
+        <a href="#my-sets">Mijn dozen</a>.
+      </p>
+      <section id="result">
+        <h2 id="title"></h2>
+        <p id="why"></p>
+        <div class="row" id="text-option"></div>
+        <ul id="kingdom" class="list"></ul>
+        <p class="hint">
+          Een vastgehouden kaart blijft staan bij een nieuw voorstel. Met Wissel krijg je er een andere kaart
+          voor.
+        </p>
+        <div id="landscape-section">
+          <h2>Naast de voorraad</h2>
+          <ul id="landscapes" class="list"></ul>
+        </div>
+      </section>
+      <details>
+        <summary>Bewaarde spellen</summary>
+        <ul id="saved-games"></ul>
+      </details>
+    </main>
+
+    <main id="page-game" hidden>
+      <header class="castle"><h1 id="game-title"></h1></header>
+      <p id="game-why"></p>
+      <div class="columns">
+        <aside>
+          <section class="panel">
+            <h2>Klaarleggen</h2>
+            <label for="game-players" class="field"
+              >Aantal spelers
+              <select id="game-players">
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+                <option>5</option>
+                <option>6</option>
+              </select></label
+            >
+            <h3>Uit deze dozen</h3>
+            <div class="row" id="used-sets"></div>
+            <ul class="plain" id="setup"></ul>
+            <div class="row" id="setup-options"></div>
+          </section>
+          <section class="panel">
+            <h2>Snel naar</h2>
+            <div class="row small" id="jump"></div>
+          </section>
+        </aside>
+        <div>
+          <section>
+            <h2>De 10 kaarten</h2>
+            <div class="rules" id="game-kingdom"></div>
+          </section>
+          <section>
+            <h2>Naast de voorraad</h2>
+            <div class="rules" id="game-landscapes"></div>
+          </section>
+          <section id="extra-section">
+            <h2>Extra kaarten in dit spel</h2>
+            <div class="rules" id="game-extra"></div>
+          </section>
+          <section id="rules">
+            <h2>Regels bij deze kaarten</h2>
+            <dl id="rule-list"></dl>
+          </section>
+          <section id="basic-rules">
+            <h2>Basisregels</h2>
+            <dl id="basic-rule-list"></dl>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <main id="page-cards" hidden>
+      <header class="castle"><h1>Alle kaarten</h1></header>
+      <div class="filters">
+        <label for="search">Zoek<input id="search" type="search" placeholder="Naam of tekst" /></label>
+        <label for="set-filter">Doos<select id="set-filter"></select></label
+        ><label for="type-filter">Soort<select id="type-filter"></select></label>
+        <label for="sort"
+          >Volgorde<select id="sort">
+            <option value="name">Naam</option>
+            <option value="cost">Prijs</option>
+          </select></label
+        >
+      </div>
+      <p id="count" role="status"></p>
+      <div id="card-grid"></div>
+    </main>
+
+    <main id="page-my-sets" hidden>
+      <header class="castle"><h1 id="my-sets-title">Mijn dozen</h1></header>
+      <p id="my-sets-intro"></p>
+      <p class="hint">
+        Twijfel je over de editie? Zit Ambachtsman in je basisspel, dan heb je de 2e editie. Zit Avonturier
+        erin, dan heb je de 1e. Heb je kaarten uit allebei, kies dan Allebei.
+      </p>
+      <p id="set-count" role="status"></p>
+      <ul id="set-list"></ul>
+    </main>
+
+    <dialog id="name-dialog" aria-labelledby="name-title">
+      <form id="name-form">
+        <h2 id="name-title"></h2>
+        <label for="name">Naam van het spel</label
+        ><input id="name" maxlength="60" autocomplete="off" required />
+        <div class="row">
+          <button class="gold">Bewaar</button><button type="button" id="name-cancel">Annuleer</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="card-dialog" class="framed" aria-labelledby="card-name">
+      <div id="card-details"></div>
+      <div class="row" id="dialog-buttons"></div>
+    </dialog>
+    <div class="bar" id="start-bar" hidden>
+      <div><button id="start" class="gold"></button></div>
+    </div>
+    <div class="bar" id="choose-bar">
+      <div>
+        <button id="suggest">Nieuw voorstel</button><button id="save">Bewaar</button
+        ><button id="play" class="gold">Spelen</button>
+      </div>
+    </div>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
