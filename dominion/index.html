@@ -107,8 +107,15 @@
       <p id="game-why"></p>
       <div class="row" id="share-row">
         <button type="button" id="share" data-en="Share this game">Deel dit spel</button>
+        <button type="button" id="show-qr" aria-expanded="false" aria-controls="qr"></button>
         <p id="share-result" role="status"></p>
       </div>
+      <figure id="qr" hidden>
+        <div id="qr-code"></div>
+        <figcaption data-en="Scan with the camera of your phone to open this game.">
+          Scan met de camera van je telefoon om dit spel te openen.
+        </figcaption>
+      </figure>
       <div class="columns">
         <aside>
           <section class="panel">

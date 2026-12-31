@@ -168,6 +168,20 @@ button {
   margin: 0;
   overflow-wrap: anywhere;
 }
+#qr {
+  box-sizing: border-box;
+  width: min(100%, 380px);
+  margin: 0 0 18px;
+  padding: 14px;
+  border-radius: 4px;
+  background: #fff;
+  color: #000;
+  text-align: center;
+}
+#qr svg {
+  display: block;
+  width: 100%;
+}
 #share-result a {
   color: inherit;
 }

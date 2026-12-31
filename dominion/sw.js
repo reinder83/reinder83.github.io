@@ -63,6 +63,7 @@ const FILES = [
   'js/setup.js',
   'js/share.js',
   'js/state.js',
+  'js/vendor/qrcode.js',
   'js/views/all-cards.js',
   'js/views/choose.js',
   'js/views/game.js',

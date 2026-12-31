@@ -4,6 +4,7 @@
 import { cardSlug, findCardBySlug, isKingdomCard } from './cards.js';
 import { CHOICES } from './choices.js';
 import { GAME_SIZE, STYLES } from './picker.js';
+import { qrcode } from './vendor/qrcode.js';
 
 const START = '#game?';
 export const PLAYERS = [2, 3, 4, 5, 6];
@@ -25,6 +26,15 @@ export function gameLink({ game, players, style }, page) {
   };
   const filled = Object.entries(fields).filter(([, value]) => value);
   return `${page}${START}${new URLSearchParams(filled)}`;
+}
+
+// A link as the squares of a QR code: a list of rows with true for black. The code gets as big as it needs.
+export function qrSquares(link) {
+  const code = qrcode(0, 'L'); // a screen is never damaged, and with L the squares are largest
+  code.addData(link);
+  code.make();
+  const numbers = Array.from({ length: code.getModuleCount() }, (_, i) => i);
+  return numbers.map((row) => numbers.map((column) => code.isDark(row, column)));
 }
 
 // Gives { game, players }, or null if the link is damaged or has a card that this app does not know.

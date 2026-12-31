@@ -28,7 +28,7 @@ import {
   usesColonies,
   usesShelters,
 } from '../setup.js';
-import { gameLink } from '../share.js';
+import { gameLink, qrSquares } from '../share.js';
 import { changeGame, state } from '../state.js';
 import { renderPlayers } from './choose.js';
 
@@ -151,8 +151,10 @@ async function copyLink(url) {
 }
 
 // A phone has its own share menu, with WhatsApp and so on. On a computer copying is handier.
+const linkToGame = () => gameLink(state, location.origin + location.pathname);
+
 async function shareGame() {
-  const url = gameLink(state, location.origin + location.pathname);
+  const url = linkToGame();
   const text = `Dominion: ${describeGame().title}`;
   showShareResult();
   if (!navigator.share || !matchMedia('(pointer: coarse)').matches) return copyLink(url);
@@ -163,8 +165,30 @@ async function shareGame() {
   }
 }
 
+function renderQrCode() {
+  const { hidden } = element('qr');
+  element('show-qr').textContent = hidden
+    ? t('Show QR code', 'Toon QR-code')
+    : t('Hide QR code', 'Verberg QR-code');
+  element('show-qr').setAttribute('aria-expanded', !hidden);
+  if (hidden) return;
+  const MARGIN = 4; // cameras need this much white around the code
+  const squares = qrSquares(linkToGame());
+  const size = squares.length + 2 * MARGIN;
+  const path = squares
+    .flatMap((row, y) => row.map((isDark, x) => (isDark ? `M${x + MARGIN} ${y + MARGIN}h1v1h-1z` : '')))
+    .join('');
+  element('qr-code').innerHTML = `
+    <svg viewBox="0 0 ${size} ${size}" shape-rendering="crispEdges" role="img"
+      aria-label="${t('QR code of this game', 'QR-code van dit spel')}"><path d="${path}"/></svg>`;
+}
+
 export function startSharing() {
   element('share').onclick = shareGame;
+  element('show-qr').onclick = () => {
+    element('qr').hidden = !element('qr').hidden;
+    renderQrCode();
+  };
 }
 
 // ---------- Page ----------
@@ -178,6 +202,7 @@ export function renderGame() {
   element('game-title').textContent = title;
   element('game-why').textContent = why;
   showShareResult(); // a copied link no longer fits after a change
+  renderQrCode();
   renderPlayers('game-players');
   renderSetup(cards);
   renderJumpButtons([...cards, ...landscapes], extra.length > 0);

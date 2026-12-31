@@ -340,10 +340,10 @@ footer {
             A box for your Dominion cards, with every name on the front
           </h2>
           <p
-            data-nl="Typ je kaarten in en download de bestanden voor je 3D-printer. Elke stapel krijgt een eigen bakje en de doos wordt precies zo lang als nodig."
+            data-nl="Typ je kaarten in en download het printbestand voor je 3D-printer. Elke stapel krijgt een eigen bakje en de doos wordt precies zo lang als nodig."
           >
-            Type your cards and download the files for your 3D printer. Each pile gets its own tray, and the
-            box is made exactly as long as you need.
+            Type your cards and download the print file for your 3D printer. Each pile gets its own tray, and
+            the box is made exactly as long as you need.
           </p>
           <a class="primary" href="maker.html" data-nl="Maak een doos">Make a box</a>
         </div>
@@ -383,21 +383,23 @@ footer {
                 </p>
               </li>
               <li>
-                <h3 data-nl="Print de twee bestanden">Print the two files</h3>
+                <h3 data-nl="Print het bestand">Print the file</h3>
                 <p
-                  data-nl="In het ene bestand staan de bakjes, doos, deksel en scharnierpennen, in een kleur. In het andere de labels en de dekselplaat, met kleuren. Niets heeft support nodig."
+                  data-nl="Je krijgt een bestand met alles erin. Elk soort onderdeel heeft een eigen plaat: bakjes, doos, en deksel met scharnierpennen. Bij ASA met PLA-labels komen daar de platen met labels en de dekselplaat bij. Niets heeft support nodig."
                 >
-                  One file has the trays, box, lid and hinge pins, all in one colour. The other has the labels
-                  and the lid plate, in colour. Nothing needs supports.
+                  You get one file with everything in it. Each kind of part has its own plate: trays, box, and
+                  lid with hinge pins. With ASA and PLA labels, there are also plates for the labels and the
+                  lid plate. Nothing needs supports.
                 </p>
               </li>
               <li>
                 <h3 data-nl="Lijm de labels en dekselplaat">Glue the labels and lid plate</h3>
                 <p
-                  data-nl="Gebruik een dun laagje epoxy. De labels vallen in een uitsparing in elk bakje, en vier nokjes houden de plaat op zijn plek op het deksel."
+                  data-nl="Alleen bij ASA met PLA-labels. Gebruik een dun laagje epoxy. De labels vallen in een uitsparing in elk bakje, en vier nokjes houden de plaat op zijn plek op het deksel. Koos je een materiaal voor alles, dan zitten de namen en de tekening er al in."
                 >
-                  Use a thin layer of epoxy. The labels sit in a recess in each tray, and four pegs hold the
-                  plate in place on the lid.
+                  Only for ASA with PLA labels. Use a thin layer of epoxy. The labels sit in a recess in each
+                  tray, and four pegs hold the plate in place on the lid. If you chose one material for
+                  everything, the names and the drawing are already in it.
                 </p>
               </li>
               <li>
@@ -443,20 +445,22 @@ footer {
               settings.
             </li>
             <li
-              data-nl="ASA of ABS voor de doos. PLA wordt zacht in een warme auto, en dan trekt de doos krom."
+              data-nl="ASA of ABS als de doos in een warme auto moet kunnen liggen. PLA wordt daar zacht en trekt krom, en PETG kan in een heel hete auto ook kromtrekken. Blijft de doos thuis, dan is elk van de vier goed."
             >
-              ASA or ABS for the box. PLA goes soft in a hot car, and then the box warps.
+              ASA or ABS if the box must survive a hot car. PLA goes soft there and warps, and PETG can warp
+              in a very hot car too. If the box stays at home, any of the four is fine.
             </li>
             <li
-              data-nl="PLA in een paar kleuren voor de labels en de dekselplaat. Kleuren wisselen gaat het makkelijkst met een AMS."
+              data-nl="Voor kleuren: een AMS, die zelf van kleur wisselt. Zonder AMS kies je een materiaal met verzonken namen; dan is een rol genoeg."
             >
-              PLA in a few colours for the labels and the lid plate. Changing colours goes easiest with an
-              AMS.
+              For colours: an AMS, which changes colour by itself. Without one, choose one material with
+              engraved names; then one spool is enough.
             </li>
             <li
-              data-nl="Epoxy, en als je wilt vier magneten van 5 × 2 mm per doos. Je kunt ook een andere maat invullen."
+              data-nl="Lijm voor de magneten of labels, zoals epoxy. En als je wilt vier magneten van 5 × 2 mm per doos. Je kunt ook een andere maat invullen."
             >
-              Epoxy, and four magnets of 5 × 2 mm per box if you want them. You can also enter another size.
+              Glue for the magnets or labels, such as epoxy. And four magnets of 5 × 2 mm per box if you want
+              them. You can also enter another size.
             </li>
           </ul>
         </div>
@@ -477,6 +481,16 @@ footer {
               </dd>
             </div>
             <div>
+              <dt data-nl="Kan ik alle platen achter elkaar printen?">Can I print all plates in one go?</dt>
+              <dd
+                data-nl="Print ze een voor een. Laat bij ASA met PLA-labels de printer eerst afkoelen voor een plaat met PLA, en laat de deur dan open. Bambu Studio kiest per plaat het goede filament en de goede bedtemperatuur."
+              >
+                Print one plate at a time. With ASA and PLA labels, let the printer cool down before a PLA
+                plate, and leave the door open while it prints. Bambu Studio picks the right filament and bed
+                temperature for each plate.
+              </dd>
+            </div>
+            <div>
               <dt data-nl="Heb ik magneten nodig?">Do I need magnets?</dt>
               <dd
                 data-nl="Nee, je kunt ze uitzetten. Het deksel ligt dan los dicht. Met magneten is een in elke voorste hoek van de doos en een in het deksel genoeg. Meer magneten houden iets steviger."
@@ -489,11 +503,11 @@ footer {
             <div>
               <dt data-nl="Mijn plastic krimpt. Wat nu?">My plastic shrinks. What now?</dt>
               <dd
-                data-nl="Meet de lange kant van het proefbakje die op de printplaat lag. Die hoort zonder hoesjes 94,8 mm te zijn, en met hoesjes de hoogte van het hoesje plus 3,8 mm. Is het meer dan 0,6 mm te kort, stel dan in Bambu Studio de krimp van je filament in: gemeten maat ÷ bedoelde maat × 100%."
+                data-nl="Meet de lange kant van het proefbakje. Die hoort zonder hoesjes 94,8 mm te zijn, en met hoesjes de hoogte van het hoesje plus 3,8 mm. Is het meer dan 0,6 mm te kort, stel dan in Bambu Studio de krimp van je filament in: gemeten maat ÷ bedoelde maat × 100%."
               >
-                Measure the long side of the test tray that lay on the print bed. Without sleeves it should be
-                94.8 mm; with sleeves, the sleeve height plus 3.8 mm. If it is more than 0.6 mm short, set the
-                shrinkage for your filament in Bambu Studio: measured size ÷ intended size × 100%.
+                Measure the long side of the test tray. Without sleeves it should be 94.8 mm; with sleeves,
+                the sleeve height plus 3.8 mm. If it is more than 0.6 mm short, set the shrinkage for your
+                filament in Bambu Studio: measured size ÷ intended size × 100%.
               </dd>
             </div>
             <div>
@@ -514,7 +528,7 @@ footer {
     <footer>
       <div class="page-width">
         <p
-          data-nl='Het ontwerp is gebaseerd op het &lt;a href="https://makerworld.com/en/models/550882-dominion-storage-system"&gt;Dominion Storage System&lt;/a&gt; van Grain en de &lt;a href="https://makerworld.com/en/models/3431340-dominion-storage-system-magnetic-case-mod"&gt;Magnetic Case Mod&lt;/a&gt; van fish. Hier aangepast: losse labels en dekselplaat, instelbare maten en magneetgaten, en een doos uit een stuk. Licentie: &lt;a href="https://creativecommons.org/licenses/by-nc-sa/4.0/"&gt;CC BY-NC-SA 4.0&lt;/a&gt;. Je mag het delen en aanpassen als je de makers noemt en deze licentie houdt, maar niet verkopen.'
+          data-nl='Het ontwerp is gebaseerd op het &lt;a href="https://makerworld.com/en/models/550882-dominion-storage-system"&gt;Dominion Storage System&lt;/a&gt; van Grain en de &lt;a href="https://makerworld.com/en/models/3431340-dominion-storage-system-magnetic-case-mod"&gt;Magnetic Case Mod&lt;/a&gt; van fish. Hier aangepast: losse labels en dekselplaat of namen in kleur of verzonken, instelbare maten en magneetgaten, en een doos uit een stuk. Licentie: &lt;a href="https://creativecommons.org/licenses/by-nc-sa/4.0/"&gt;CC BY-NC-SA 4.0&lt;/a&gt;. Je mag het delen en aanpassen als je de makers noemt en deze licentie houdt, maar niet verkopen.'
         >
           The design is based on the
           <a href="https://makerworld.com/en/models/550882-dominion-storage-system"
@@ -524,8 +538,8 @@ footer {
           <a href="https://makerworld.com/en/models/3431340-dominion-storage-system-magnetic-case-mod"
             >Magnetic Case Mod</a
           >
-          by fish. Changed here: separate labels and lid plate, adjustable sizes and magnet holes, and a box
-          in one piece. Licence:
+          by fish. Changed here: loose labels and lid plate, or names in colour or engraved, adjustable sizes
+          and magnet holes, and a box in one piece. Licence:
           <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. You may share and
           change it if you name the makers and keep this licence, but not sell it.
         </p>
