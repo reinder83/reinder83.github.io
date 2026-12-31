@@ -28,6 +28,7 @@ import {
   usesColonies,
   usesShelters,
 } from '../setup.js';
+import { gameLink } from '../share.js';
 import { changeGame, state } from '../state.js';
 import { renderPlayers } from './choose.js';
 
@@ -127,6 +128,47 @@ function rulesFor(cards, shown) {
   ];
 }
 
+// ---------- Sharing ----------
+
+const showShareResult = (...content) => element('share-result').replaceChildren(...content);
+
+async function copyLink(url) {
+  try {
+    await navigator.clipboard.writeText(url);
+    showShareResult(
+      t(
+        'Link copied. Paste it in a message to the others.',
+        'Link gekopieerd. Plak hem in een bericht aan de anderen.',
+      ),
+    );
+  } catch {
+    // Copying can be blocked. Then the link itself can be held or copied by hand.
+    showShareResult(
+      t('Copy this link: ', 'Kopieer deze link: '),
+      create('a', { href: url, textContent: url }),
+    );
+  }
+}
+
+// A phone has its own share menu, with WhatsApp and so on. On a computer copying is handier.
+async function shareGame() {
+  const url = gameLink(state, location.origin + location.pathname);
+  const text = `Dominion: ${describeGame().title}`;
+  showShareResult();
+  if (!navigator.share || !matchMedia('(pointer: coarse)').matches) return copyLink(url);
+  try {
+    await navigator.share({ title: text, text, url });
+  } catch (error) {
+    if (error.name !== 'AbortError') await copyLink(url); // AbortError: the menu was closed
+  }
+}
+
+export function startSharing() {
+  element('share').onclick = shareGame;
+}
+
+// ---------- Page ----------
+
 export function renderGame() {
   const cards = findCards(state.game.cards).sort(byCost);
   if (!cards.length) return;
@@ -135,6 +177,7 @@ export function renderGame() {
   const { title, why } = describeGame();
   element('game-title').textContent = title;
   element('game-why').textContent = why;
+  showShareResult(); // a copied link no longer fits after a change
   renderPlayers('game-players');
   renderSetup(cards);
   renderJumpButtons([...cards, ...landscapes], extra.length > 0);

@@ -4,6 +4,7 @@ import { element } from './html.js';
 import { startInstall } from './install.js';
 import { language, rememberLanguage, showLanguage, startLanguageButtons, t } from './language.js';
 import { GAME_SIZE, completeGame, suggestGame } from './picker.js';
+import { isGameLink, readGameLink } from './share.js';
 import {
   changeState,
   isOwned,
@@ -11,11 +12,12 @@ import {
   onSetsChangedElsewhere,
   onStateChange,
   saveState,
+  startGame,
   state,
 } from './state.js';
 import { renderAllCards, startAllCards } from './views/all-cards.js';
 import { renderChoose, startChoose } from './views/choose.js';
-import { renderGame } from './views/game.js';
+import { renderGame, startSharing } from './views/game.js';
 import { isFirstVisit, renderMySets } from './views/my-sets.js';
 
 const PAGES = ['choose', 'game', 'cards', 'my-sets'];
@@ -27,12 +29,25 @@ function currentPage() {
   return page;
 }
 
+// Someone sent a game: show it, and leave a short address behind.
+function openGameLink() {
+  const shared = readGameLink(location.hash);
+  element('bad-link').hidden = Boolean(shared);
+  if (shared) {
+    Object.assign(state, { players: shared.players, locked: [] });
+    startGame(shared.game);
+  }
+  history.replaceState(null, '', shared ? '#game' : '#choose');
+}
+
 function renderPage(page) {
   if (page === 'cards') renderAllCards();
   if (page === 'my-sets') renderMySets(handleSetsChange);
 }
 
 function openPage() {
+  element('bad-link').hidden = true;
+  if (isGameLink(location.hash)) openGameLink();
   const page = currentPage();
   document.querySelectorAll('dialog[open]').forEach((dialog) => dialog.close());
   for (const other of PAGES) element(`page-${other}`).hidden = other !== page;
@@ -52,10 +67,10 @@ function openPage() {
   scrollTo(0, 0);
 }
 
-// The game stays as it is as long as you own all of its cards.
+// The game stays as it is as long as you own all of its cards, or if someone shared it with you.
 function handleSetsChange() {
-  const { cards, landscapes } = state.game;
-  if (hasGame() && findCards([...cards, ...landscapes]).every(isOwned)) changeState();
+  const { cards, landscapes, isShared } = state.game;
+  if (hasGame() && (isShared || findCards([...cards, ...landscapes]).every(isOwned))) changeState();
   else suggestGame();
   renderPage(currentPage());
 }
@@ -90,6 +105,7 @@ function start() {
   startChoose();
   startAllCards();
   startInstall();
+  startSharing();
   element('start').onclick = () => {
     location.hash = 'choose';
   };
@@ -98,7 +114,9 @@ function start() {
     dialog.addEventListener('click', ({ target }) => target === dialog && dialog.close());
   }
 
-  if (isFirstVisit()) {
+  // Someone who opens a shared game wants to see that game first; the question about sets can wait.
+  const opensGame = isGameLink(location.hash) || currentPage() === 'game';
+  if (isFirstVisit() && !opensGame) {
     element('start-bar').hidden = false;
     history.replaceState(null, '', '#my-sets');
   }

@@ -33,6 +33,15 @@
         <button id="install" data-en="Install as app">Installeer als app</button>
         <p id="install-help" role="status"></p>
       </div>
+      <p
+        id="bad-link"
+        class="panel"
+        role="status"
+        hidden
+        data-en="This link does not contain a complete game. Ask for the link again, or choose a game yourself."
+      >
+        In deze link zit geen compleet spel. Vraag de link nog een keer, of kies zelf een spel.
+      </p>
       <div id="choices">
         <section class="step">
           <h2 data-en="1. Which boxes take part?">1. Welke dozen doen mee?</h2>
@@ -96,6 +105,10 @@
     <main id="page-game" hidden>
       <header class="castle is-low"><h1 id="game-title"></h1></header>
       <p id="game-why"></p>
+      <div class="row" id="share-row">
+        <button type="button" id="share" data-en="Share this game">Deel dit spel</button>
+        <p id="share-result" role="status"></p>
+      </div>
       <div class="columns">
         <aside>
           <section class="panel">

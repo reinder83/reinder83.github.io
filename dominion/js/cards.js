@@ -117,6 +117,14 @@ export const ALL_CARDS = [...KINGDOM_CARDS, ...EXTRA_CARDS, ...LANDSCAPES];
 
 const cardsById = new Map(ALL_CARDS.map((card) => [card.id, card]));
 export const findCard = (id) => cardsById.get(id);
+// A card's name for in an address: "Way of the Mouse" is way-of-the-mouse.
+export const cardSlug = ({ id }) =>
+  id
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+const cardsBySlug = new Map(ALL_CARDS.map((card) => [cardSlug(card), card]));
+export const findCardBySlug = (slug) => cardsBySlug.get(slug);
 export const findCards = (ids) => ids.map(findCard);
 
 export const hasType = (card, type) => card.types.includes(type);

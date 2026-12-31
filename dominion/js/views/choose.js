@@ -25,6 +25,7 @@ import {
   swapLandscape,
   toggleLandscapes,
 } from '../picker.js';
+import { PLAYERS } from '../share.js';
 import { changeState, ownedSets, startGame, state } from '../state.js';
 
 // Turns something in a list on or off.
@@ -74,8 +75,6 @@ function renderStyles() {
   replaceButtons('style-options', ...options);
   element('landscape-hint').hidden = !hasLandscapes();
 }
-
-const PLAYERS = [2, 3, 4, 5, 6];
 
 // The same buttons are on the page of the game.
 export function renderPlayers(id) {

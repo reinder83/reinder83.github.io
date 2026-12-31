@@ -293,7 +293,8 @@ export function describeGame() {
   const saved = state.savedGames.find((game) => game.cards.join() === cards.join());
   const found = [...COMBOS, ...RECOMMENDED].find(({ id }) => id === suggestion);
   const source = found?.cards.every((id) => cards.includes(id)) ? found : null;
-  const style = STYLES[state.style].why ? STYLES[state.style] : STYLES.balance;
+  const chosen = STYLES[state.game.style || state.style];
+  const style = chosen.why ? chosen : STYLES.balance;
   return {
     title: saved?.title || (source && suggestionName(source)) || style.title || style.name,
     why: source

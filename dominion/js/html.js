@@ -1,6 +1,6 @@
 // Small pieces of the page that several views use.
 import { t } from './language.js';
-import { cardWikiPage, englishName } from './cards.js';
+import { cardSlug, cardWikiPage, englishName } from './cards.js';
 import { ICONS, SET_ICONS } from './data/icons.js';
 import { BADGES, TYPES } from './data/texts.js';
 import { ALL_SETS } from './my-sets.js';
@@ -27,12 +27,7 @@ export function replaceButtons(id, ...buttons) {
   if (focused >= 0) buttons[focused]?.focus();
 }
 
-const toCssName = (text) =>
-  text
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '');
-export const cardAnchor = (card) => `card-${toCssName(card.id)}`;
+export const cardAnchor = (card) => `card-${cardSlug(card)}`;
 
 const svg = (inside) =>
   `<svg viewBox="0 0 48 48" fill="currentColor" fill-rule="evenodd" aria-hidden="true">${inside}</svg>`;

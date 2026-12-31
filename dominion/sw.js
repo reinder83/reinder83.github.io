@@ -61,6 +61,7 @@ const FILES = [
   'js/my-sets.js',
   'js/picker.js',
   'js/setup.js',
+  'js/share.js',
   'js/state.js',
   'js/views/all-cards.js',
   'js/views/choose.js',

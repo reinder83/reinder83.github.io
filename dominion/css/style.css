@@ -160,6 +160,17 @@ button {
 #install-section {
   margin-bottom: 16px;
 }
+#share-row {
+  align-items: center;
+  margin: 14px 0 18px;
+}
+#share-result {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+#share-result a {
+  color: inherit;
+}
 #install-help:not(:empty) {
   margin-top: 10px;
 }
@@ -579,22 +590,26 @@ dialog::backdrop {
   /* The choices on the left, the game they lead to on the right. */
   #page-choose:not([hidden]) {
     display: grid;
-    grid-template: auto auto auto 1fr / 340px minmax(0, 1fr);
+    grid-template: auto auto auto auto 1fr / 340px minmax(0, 1fr);
     column-gap: 32px;
   }
   #page-choose > .castle,
   #install-section {
     grid-column: 1 / -1;
   }
+  #bad-link {
+    grid-area: 3 / 1 / 4 / -1;
+    margin: 0 0 20px;
+  }
   #choices {
-    grid-area: 3 / 1;
+    grid-area: 4 / 1;
   }
   #page-choose > details {
-    grid-area: 4 / 1;
+    grid-area: 5 / 1;
     align-self: start;
   }
   #suggestion {
-    grid-area: 3 / 2 / 5;
+    grid-area: 4 / 2 / 6;
   }
   #choices > :first-child,
   #suggestion > section {

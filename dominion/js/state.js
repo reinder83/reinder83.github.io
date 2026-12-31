@@ -12,6 +12,8 @@ const EMPTY_GAME = {
   cards: [], // ids of the 10 kingdom cards
   landscapes: [],
   picks: {}, // { card: extra pile that was chosen for it }, see choices.js
+  style: null, // the kind of game, if it can differ from the one chosen now
+  isShared: false, // opened from someone's link, so it can have cards you do not own
   suggestion: null, // id of the combo or recommended set it came from
   shelters: false,
   colonies: false,
