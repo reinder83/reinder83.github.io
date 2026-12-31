@@ -6,6 +6,7 @@ const FILES = [
   'css/header.css',
   'css/style.css',
   'images/castle.webp',
+  'images/favicon.svg',
   'images/icon-192.png',
   'images/icon.png',
   'images/wood.svg',
